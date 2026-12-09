@@ -42,6 +42,7 @@
         color:#c4b5fd;text-transform:uppercase;
       }
       .brand span{color:#93c5fd}
+      .top-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
       .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
       .nav a{
         font-size:14px;color:var(--muted);padding:10px 12px;border-radius:999px;line-height:1;
@@ -49,6 +50,27 @@
       }
       .nav a.active{color:white;background:rgba(255,255,255,.06)}
       .nav a:hover{color:white}
+
+      /* Seletor de idioma / Language switcher */
+      .lang-switch{
+        display:inline-flex;align-items:center;gap:2px;
+        background:rgba(255,255,255,.05);
+        border:1px solid var(--border);
+        border-radius:999px;padding:3px;
+        flex:0 0 auto;
+      }
+      .lang-btn{
+        appearance:none;border:none;background:transparent;cursor:pointer;
+        color:var(--muted);font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;
+        padding:7px 13px;border-radius:999px;line-height:1;min-height:32px;min-width:44px;
+        display:inline-flex;align-items:center;justify-content:center;
+      }
+      .lang-btn:hover{color:white}
+      .lang-btn.active{
+        background:linear-gradient(90deg,var(--violet),var(--blue));color:white;
+        box-shadow:0 6px 16px rgba(124,58,237,.28);
+      }
+      .lang-sep{color:var(--muted-2);font-size:12px;line-height:1;user-select:none}
 
       .wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
 
@@ -147,10 +169,12 @@
       }
 
       @media (max-width:720px){
-        .topbar{padding:16px 16px 4px;gap:8px;flex-wrap:nowrap}
+        .topbar{padding:16px 16px 4px;gap:10px;flex-wrap:wrap}
         .brand{font-size:15px;letter-spacing:.18em}
+        .top-actions{gap:8px;flex-wrap:wrap}
         .nav{gap:2px;flex-wrap:nowrap}
         .nav a{font-size:13px;padding:8px 8px}
+        .lang-btn{padding:7px 11px;min-width:40px}
         .wrap{padding-left:16px;padding-right:16px}
         .plans{grid-template-columns:1fr}
         .hero{padding-top:18px;text-align:left}
@@ -163,106 +187,232 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Lumora — página inicial">LUMORA</a>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="index.html">Ferramentas</a>
-        <a href="index.html">Sobre</a>
-        <a href="#" class="active" aria-current="page">Planos</a>
-      </nav>
+      <a class="brand" href="index.html" data-i18n-aria="brandAria" aria-label="Lumora — página inicial">LUMORA</a>
+      <div class="top-actions">
+        <nav class="nav" data-i18n-aria="navAria" aria-label="Navegação principal">
+          <a href="index.html" data-i18n="navTools">Ferramentas</a>
+          <a href="index.html" data-i18n="navAbout">Sobre</a>
+          <a href="#" class="active" aria-current="page" data-i18n="navPlans">Planos</a>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang-btn="pt" aria-pressed="true">PT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </header>
 
     <main class="wrap">
-      <a class="back" href="index.html">← Voltar para a página inicial</a>
+      <a class="back" href="index.html" data-i18n="back">← Voltar para a página inicial</a>
 
       <section class="hero">
-        <h1>Planos para <span class="grad">todos.</span></h1>
-        <p>Comece de graça, sem cadastro, para testar o chat e as imagens. Quando precisar de mais velocidade e qualidade, o plano Pago libera tudo.</p>
+        <h1 data-i18n-html="heroTitle">Planos para <span class="grad">todos.</span></h1>
+        <p data-i18n="heroSub">Comece de graça, sem cadastro, para testar o chat e as imagens. Quando precisar de mais velocidade e qualidade, o plano Pago libera tudo.</p>
       </section>
 
-      <section class="plans" aria-label="Planos do Lumora AI">
-        <!-- Grátis -->
+      <section class="plans" data-i18n-aria="plansAria" aria-label="Planos do Lumora AI">
+        <!-- Grátis / Free -->
         <article class="card">
-          <span class="badge badge-free">Para testar</span>
-          <div class="plan-name">Grátis</div>
-          <p class="desc">Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.</p>
+          <span class="badge badge-free" data-i18n="freeBadge">Para testar</span>
+          <div class="plan-name" data-i18n="freeName">Grátis</div>
+          <p class="desc" data-i18n="freeDesc">Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.</p>
 
           <div class="price">
-            <strong>R$ 0</strong>
-            <span>/ para sempre</span>
+            <strong data-i18n="freePrice">R$ 0</strong>
+            <span data-i18n="freePeriod">/ para sempre</span>
           </div>
-          <p class="price-note">Sem cadastro e sem chave de API.</p>
+          <p class="price-note" data-i18n="freeNote">Sem cadastro e sem chave de API.</p>
 
           <div class="divider"></div>
 
           <ul class="features">
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Chat com IA em português</span>
+              <span data-i18n="freeF1">Chat com IA em português</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Geração de imagens gratuita</span>
+              <span data-i18n="freeF2">Geração de imagens gratuita</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Ideal para testar e aprender</span>
+              <span data-i18n="freeF3">Ideal para testar e aprender</span>
             </li>
             <li class="muted">
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Com limite de uso — uma geração por vez</span>
+              <span data-i18n="freeF4">Com limite de uso — uma geração por vez</span>
             </li>
             <li class="muted">
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Mais devagar, com uma pausa entre as gerações</span>
+              <span data-i18n="freeF5">Mais devagar, com uma pausa entre as gerações</span>
             </li>
           </ul>
 
-          <a class="btn btn-primary" href="index.html">Começar grátis</a>
+          <a class="btn btn-primary" href="index.html" data-i18n="freeBtn">Começar grátis</a>
         </article>
 
-        <!-- Pago -->
+        <!-- Pago / Paid -->
         <article class="card featured">
-          <span class="badge badge-paid">Em breve</span>
-          <div class="plan-name">Pago</div>
-          <p class="desc">Para quem cria todo dia e quer mais, sem espera e com qualidade maior.</p>
+          <span class="badge badge-paid" data-i18n="paidBadge">Em breve</span>
+          <div class="plan-name" data-i18n="paidName">Pago</div>
+          <p class="desc" data-i18n="paidDesc">Para quem cria todo dia e quer mais, sem espera e com qualidade maior.</p>
 
           <div class="price">
-            <strong>Em breve</strong>
+            <strong data-i18n="paidPrice">Em breve</strong>
           </div>
-          <p class="price-note">Preço será anunciado no lançamento.</p>
+          <p class="price-note" data-i18n="paidNote">Preço será anunciado no lançamento.</p>
 
           <div class="divider"></div>
 
           <ul class="features">
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Tudo do plano Grátis</span>
+              <span data-i18n="paidF1">Tudo do plano Grátis</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Muito mais gerações de chat e imagens</span>
+              <span data-i18n="paidF2">Muito mais gerações de chat e imagens</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Mais rápido, sem espera</span>
+              <span data-i18n="paidF3">Mais rápido, sem espera</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Imagens em qualidade maior</span>
+              <span data-i18n="paidF4">Imagens em qualidade maior</span>
             </li>
             <li>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Geração de vídeo</span>
+              <span data-i18n="paidF5">Geração de vídeo</span>
             </li>
           </ul>
 
-          <button class="btn btn-disabled" type="button" disabled aria-disabled="true">Em breve</button>
+          <button class="btn btn-disabled" type="button" disabled aria-disabled="true" data-i18n="paidBtn">Em breve</button>
         </article>
       </section>
 
-      <p class="note">O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
+      <p class="note" data-i18n-html="note">O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
 
       <footer>Lumora AI © 2026 &nbsp;|&nbsp; Imagine. Create. Evolve.</footer>
     </main>
+
+    <script>
+      var translations = {
+        pt: {
+          title: "Planos — Lumora AI",
+          htmlLang: "pt-BR",
+          brandAria: "Lumora — página inicial",
+          navAria: "Navegação principal",
+          langAria: "Idioma / Language",
+          plansAria: "Planos do Lumora AI",
+          navTools: "Ferramentas",
+          navAbout: "Sobre",
+          navPlans: "Planos",
+          back: "← Voltar para a página inicial",
+          heroTitle: 'Planos para <span class="grad">todos.</span>',
+          heroSub: "Comece de graça, sem cadastro, para testar o chat e as imagens. Quando precisar de mais velocidade e qualidade, o plano Pago libera tudo.",
+          freeBadge: "Para testar",
+          freeName: "Grátis",
+          freeDesc: "Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.",
+          freePrice: "R$ 0",
+          freePeriod: "/ para sempre",
+          freeNote: "Sem cadastro e sem chave de API.",
+          freeF1: "Chat com IA em português",
+          freeF2: "Geração de imagens gratuita",
+          freeF3: "Ideal para testar e aprender",
+          freeF4: "Com limite de uso — uma geração por vez",
+          freeF5: "Mais devagar, com uma pausa entre as gerações",
+          freeBtn: "Começar grátis",
+          paidBadge: "Em breve",
+          paidName: "Pago",
+          paidDesc: "Para quem cria todo dia e quer mais, sem espera e com qualidade maior.",
+          paidPrice: "Em breve",
+          paidNote: "Preço será anunciado no lançamento.",
+          paidF1: "Tudo do plano Grátis",
+          paidF2: "Muito mais gerações de chat e imagens",
+          paidF3: "Mais rápido, sem espera",
+          paidF4: "Imagens em qualidade maior",
+          paidF5: "Geração de vídeo",
+          paidBtn: "Em breve",
+          note: "O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>."
+        },
+        en: {
+          title: "Plans — Lumora AI",
+          htmlLang: "en",
+          brandAria: "Lumora — home page",
+          navAria: "Main navigation",
+          langAria: "Language / Idioma",
+          plansAria: "Lumora AI plans",
+          navTools: "Tools",
+          navAbout: "About",
+          navPlans: "Plans",
+          back: "← Back to home",
+          heroTitle: 'Plans for <span class="grad">everyone.</span>',
+          heroSub: "Start for free, no sign-up needed, to try the chat and images. When you need more speed and quality, the Paid plan unlocks everything.",
+          freeBadge: "To try",
+          freeName: "Free",
+          freeDesc: "Discover Lumora and create your first ideas, without paying anything.",
+          freePrice: "$0",
+          freePeriod: "/ forever",
+          freeNote: "No sign-up and no API key needed.",
+          freeF1: "AI chat in English",
+          freeF2: "Free image generation",
+          freeF3: "Perfect for trying and learning",
+          freeF4: "With a usage limit — one generation at a time",
+          freeF5: "Slower, with a pause between generations",
+          freeBtn: "Start for free",
+          paidBadge: "Coming soon",
+          paidName: "Paid",
+          paidDesc: "For people who create every day and want more, with no waiting and higher quality.",
+          paidPrice: "Coming soon",
+          paidNote: "Price will be announced at launch.",
+          paidF1: "Everything in the Free plan",
+          paidF2: "Many more chat and image generations",
+          paidF3: "Faster, with no waiting",
+          paidF4: "Higher-quality images",
+          paidF5: "Video generation",
+          paidBtn: "Coming soon",
+          note: "The <strong>Paid</strong> plan is still in preparation. For now, you can already use everything available in the <strong>Free</strong> plan."
+        }
+      };
+
+      function setLang(lang) {
+        var dict = translations[lang] || translations.pt;
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.title;
+
+        var textEls = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < textEls.length; i++) {
+          var key = textEls[i].getAttribute("data-i18n");
+          if (dict[key] != null) textEls[i].textContent = dict[key];
+        }
+        var htmlEls = document.querySelectorAll("[data-i18n-html]");
+        for (var j = 0; j < htmlEls.length; j++) {
+          var hkey = htmlEls[j].getAttribute("data-i18n-html");
+          if (dict[hkey] != null) htmlEls[j].innerHTML = dict[hkey];
+        }
+        var ariaEls = document.querySelectorAll("[data-i18n-aria]");
+        for (var k = 0; k < ariaEls.length; k++) {
+          var akey = ariaEls[k].getAttribute("data-i18n-aria");
+          if (dict[akey] != null) ariaEls[k].setAttribute("aria-label", dict[akey]);
+        }
+
+        var btns = document.querySelectorAll("[data-lang-btn]");
+        for (var b = 0; b < btns.length; b++) {
+          var isActive = btns[b].getAttribute("data-lang-btn") === lang;
+          if (isActive) { btns[b].classList.add("active"); } else { btns[b].classList.remove("active"); }
+          btns[b].setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      }
+
+      var langBtns = document.querySelectorAll("[data-lang-btn]");
+      for (var n = 0; n < langBtns.length; n++) {
+        langBtns[n].addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang-btn"));
+        });
+      }
+
+      setLang("pt");
+    </script>
   </body>
 </html>

@@ -59,6 +59,7 @@
         justify-content: space-between;
         gap: 12px;
         padding: 4px 0 10px;
+        flex-wrap: wrap;
       }
       .brand {
         font-weight: 800;
@@ -71,6 +72,37 @@
         text-decoration: none;
         padding: 8px 0;
       }
+      .top-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(16, 24, 49, 0.6);
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 6px 14px;
+        min-height: 2.25rem;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: color .18s ease, background .18s ease;
+      }
+      .lang-btn:hover { color: var(--text); }
+      .lang-btn.active { background: var(--grad); color: #fff; }
+      .lang-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       .back-link {
         display: inline-flex;
         align-items: center;
@@ -347,23 +379,31 @@
         .messages { max-height: 48dvh; padding: 16px 13px 6px; }
         .suggestions { padding: 4px 13px 12px; }
         .hero { padding: 18px 2px 16px; }
+        .topbar { gap: 8px; }
+        .back-link { font-size: 0.85rem; padding: 8px 11px; }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div class="topbar">
-        <a class="brand" href="index.html" aria-label="Lumora AI — página inicial">LUMORA</a>
-        <a class="back-link" href="index.html">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          Voltar para a página inicial
-        </a>
+        <a class="brand" id="brandLink" href="index.html" aria-label="Lumora AI — página inicial">LUMORA</a>
+        <div class="top-right">
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" id="langPt" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="back-link" href="index.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span id="backText">Voltar para a página inicial</span>
+          </a>
+        </div>
       </div>
 
       <header class="hero">
-        <p class="kicker">AI Assistant</p>
-        <h1>Imagine <span class="grad">sem limites.</span></h1>
-        <p>Converse com a Lumora: peça ideias, textos, legendas, roteiros e ajuda para criar imagens e vídeos incríveis.</p>
+        <p class="kicker" id="heroKicker">Assistente de IA</p>
+        <h1 id="heroTitle">Imagine <span class="grad">sem limites.</span></h1>
+        <p id="heroSub">Converse com a Lumora: peça ideias, textos, legendas, roteiros e ajuda para criar imagens e vídeos incríveis.</p>
       </header>
 
       <section class="chat-card" aria-label="Conversa com a Lumora">
@@ -373,14 +413,14 @@
           </div>
           <div class="who">
             <strong>Lumora</strong>
-            <span><span class="dot" aria-hidden="true"></span> Assistente de criação · grátis, sem login</span>
+            <span><span class="dot" aria-hidden="true"></span> <span id="whoStatus">Assistente de criação · grátis, sem login</span></span>
           </div>
         </div>
 
         <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens da conversa"></div>
 
         <div class="suggestions" id="suggestions">
-          <span class="lbl">Toque em uma ideia para começar:</span>
+          <span class="lbl" id="sugLabel">Toque em uma ideia para começar:</span>
           <button type="button" class="chip">Me dê uma ideia de imagem para gerar</button>
           <button type="button" class="chip">Escreva uma legenda criativa para Instagram</button>
           <button type="button" class="chip">Crie um roteiro curto de vídeo</button>
@@ -389,17 +429,17 @@
 
         <form class="composer" id="composer">
           <div class="composer-row">
-            <label for="input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Escreva sua mensagem</label>
+            <label for="input" id="inputLabel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Escreva sua mensagem</label>
             <textarea id="input" rows="1" placeholder="Escreva sua mensagem…" autocomplete="off"></textarea>
             <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar mensagem">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
             </button>
           </div>
-          <p class="hint">Grátis e sem login: é só escrever e enviar. Enter envia, Shift + Enter quebra a linha.</p>
+          <p class="hint" id="hint">Grátis e sem login: é só escrever e enviar. Enter envia, Shift + Enter quebra a linha.</p>
         </form>
       </section>
 
-      <p class="foot">LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.</p>
+      <p class="foot" id="footText">LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.</p>
     </div>
 
     <script>
@@ -410,7 +450,92 @@
         var sendBtn = document.getElementById('sendBtn');
         var suggestionsEl = document.getElementById('suggestions');
 
-        var SYSTEM = 'Você é a Lumora, a assistente inteligente da plataforma Lumora AI, criada para ajudar a criar imagens, vídeos e conteúdos. Responda sempre em português brasileiro, de forma simpática, clara e útil. Quando pedirem ideias de imagens ou vídeos, descreva prompts detalhados que a pessoa possa usar.';
+        /* ================= i18n ================= */
+        var I18N = {
+          pt: {
+            htmlLang: 'pt-BR',
+            docTitle: 'Lumora AI Chat',
+            brandAria: 'Lumora AI — página inicial',
+            back: 'Voltar para a página inicial',
+            kicker: 'Assistente de IA',
+            heroTitle: 'Imagine <span class="grad">sem limites.</span>',
+            heroSub: 'Converse com a Lumora: peça ideias, textos, legendas, roteiros e ajuda para criar imagens e vídeos incríveis.',
+            whoStatus: 'Assistente de criação · grátis, sem login',
+            chatAria: 'Conversa com a Lumora',
+            messagesAria: 'Mensagens da conversa',
+            sugLabel: 'Toque em uma ideia para começar:',
+            chips: [
+              'Me dê uma ideia de imagem para gerar',
+              'Escreva uma legenda criativa para Instagram',
+              'Crie um roteiro curto de vídeo',
+              'Me ajude a ter ideias de conteúdo'
+            ],
+            inputLabel: 'Escreva sua mensagem',
+            placeholder: 'Escreva sua mensagem…',
+            sendAria: 'Enviar mensagem',
+            hint: 'Grátis e sem login: é só escrever e enviar. Enter envia, Shift + Enter quebra a linha.',
+            footer: 'LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.',
+            greeting: 'Olá, Mirela! Eu sou a Lumora, sua assistente de criação. Posso te ajudar com ideias de imagens, vídeos, legendas, textos e muito mais. É grátis e não precisa de login: é só escrever sua mensagem aqui embaixo. O que você quer criar hoje?',
+            typingAria: 'Lumora está escrevendo',
+            waiting: function (s) { return 'Só um instante, esperando liberar… tentando de novo em ' + s + 's.'; },
+            retry: 'Tentar de novo',
+            errIntro: 'Ops! A Lumora não conseguiu responder agora.',
+            errReason: 'Motivo',
+            errLumora: 'API da Lumora',
+            errBackup: 'Reserva',
+            errOutro: 'Toque em tentar de novo, por favor.',
+            errUnknown: 'erro desconhecido',
+            errTimeout: function (s) { return 'tempo limite de ' + s + ' segundos esgotado, o serviço não respondeu a tempo'; },
+            errConn: function (m) { return 'falha de conexão com o serviço (' + m + ')'; },
+            errNoText: 'o serviço respondeu, mas sem texto na resposta',
+            errLumoraNoJson: 'a API da Lumora respondeu, mas sem JSON válido',
+            errLumoraNoReply: 'a API da Lumora respondeu, mas sem texto no campo reply',
+            system: 'Você é a Lumora, a assistente inteligente da plataforma Lumora AI, criada para ajudar a criar imagens, vídeos e conteúdos. Responda sempre em português brasileiro, de forma simpática, clara e útil. Quando pedirem ideias de imagens ou vídeos, descreva prompts detalhados que a pessoa possa usar.'
+          },
+          en: {
+            htmlLang: 'en',
+            docTitle: 'Lumora AI Chat',
+            brandAria: 'Lumora AI — home page',
+            back: 'Back to the home page',
+            kicker: 'AI Assistant',
+            heroTitle: 'Imagine <span class="grad">without limits.</span>',
+            heroSub: 'Chat with Lumora: ask for ideas, texts, captions, scripts and help creating amazing images and videos.',
+            whoStatus: 'Creative assistant · free, no login',
+            chatAria: 'Chat with Lumora',
+            messagesAria: 'Conversation messages',
+            sugLabel: 'Tap an idea to get started:',
+            chips: [
+              'Give me an image idea to generate',
+              'Write a creative Instagram caption',
+              'Create a short video script',
+              'Help me come up with content ideas'
+            ],
+            inputLabel: 'Type your message',
+            placeholder: 'Type your message…',
+            sendAria: 'Send message',
+            hint: 'Free and no login: just type and send. Enter sends, Shift + Enter adds a new line.',
+            footer: 'LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.',
+            greeting: "Hi, Mirela! I'm Lumora, your creative assistant. I can help you with image ideas, videos, captions, texts and much more. It's free and there's no login: just type your message below. What do you want to create today?",
+            typingAria: 'Lumora is typing',
+            waiting: function (s) { return 'Just a moment, waiting for access… retrying in ' + s + 's.'; },
+            retry: 'Try again',
+            errIntro: "Oops! Lumora couldn't reply right now.",
+            errReason: 'Reason',
+            errLumora: 'Lumora API',
+            errBackup: 'Backup',
+            errOutro: 'Please tap try again.',
+            errUnknown: 'unknown error',
+            errTimeout: function (s) { return 'timed out after ' + s + ' seconds, the service did not respond in time'; },
+            errConn: function (m) { return 'connection failure with the service (' + m + ')'; },
+            errNoText: 'the service responded, but with no text in the reply',
+            errLumoraNoJson: 'the Lumora API responded, but with no valid JSON',
+            errLumoraNoReply: 'the Lumora API responded, but with no text in the reply field',
+            system: 'You are Lumora, the smart assistant of the Lumora AI platform, created to help create images, videos and content. Always reply in English, in a friendly, clear and helpful way. When asked for image or video ideas, describe detailed prompts the person can use.'
+          }
+        };
+
+        var lang = 'pt';
+        function t(key) { return I18N[lang][key]; }
 
         var LUMORA_URL = 'https://script.google.com/macros/s/AKfycbxb6MMoUhQXQaykhTEnQBT5CwIYaKQvEnrscV5ibqLyxi2NgOUZw5DtPOdirYVqhB8s/exec';
         var LUMORA_TIMEOUT_MS = 40000;
@@ -424,7 +549,56 @@
         var POLLI_DEFAULT_WAIT_S = 45;
 
         var busy = false;
-        var history = [{ role: 'system', content: SYSTEM }];
+        var history = [{ role: 'system', content: I18N.pt.system }];
+        var greetingEl = null;
+
+        function applyLang() {
+          var d = I18N[lang];
+          document.documentElement.lang = d.htmlLang;
+          document.title = d.docTitle;
+          document.getElementById('brandLink').setAttribute('aria-label', d.brandAria);
+          document.getElementById('backText').textContent = d.back;
+          document.getElementById('heroKicker').textContent = d.kicker;
+          document.getElementById('heroTitle').innerHTML = d.heroTitle;
+          document.getElementById('heroSub').textContent = d.heroSub;
+          document.getElementById('whoStatus').textContent = d.whoStatus;
+          document.querySelector('.chat-card').setAttribute('aria-label', d.chatAria);
+          messagesEl.setAttribute('aria-label', d.messagesAria);
+          document.getElementById('sugLabel').textContent = d.sugLabel;
+          var chipEls = suggestionsEl.querySelectorAll('.chip');
+          for (var i = 0; i < chipEls.length && i < d.chips.length; i++) {
+            chipEls[i].textContent = d.chips[i];
+          }
+          document.getElementById('inputLabel').textContent = d.inputLabel;
+          input.setAttribute('placeholder', d.placeholder);
+          sendBtn.setAttribute('aria-label', d.sendAria);
+          document.getElementById('hint').textContent = d.hint;
+          document.getElementById('footText').textContent = d.footer;
+          var typing = document.getElementById('typing');
+          if (typing) typing.setAttribute('aria-label', d.typingAria);
+          if (greetingEl && greetingEl.parentNode === messagesEl) {
+            greetingEl.textContent = d.greeting;
+          }
+          var ptBtn = document.getElementById('langPt');
+          var enBtn = document.getElementById('langEn');
+          ptBtn.classList.toggle('active', lang === 'pt');
+          enBtn.classList.toggle('active', lang === 'en');
+          ptBtn.setAttribute('aria-pressed', lang === 'pt' ? 'true' : 'false');
+          enBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+          if (history.length && history[0].role === 'system') {
+            history[0].content = d.system;
+          }
+        }
+
+        function setLang(next) {
+          if (next !== 'pt' && next !== 'en') return;
+          if (next === lang) return;
+          lang = next;
+          applyLang();
+        }
+
+        document.getElementById('langPt').addEventListener('click', function () { setLang('pt'); });
+        document.getElementById('langEn').addEventListener('click', function () { setLang('en'); });
 
         function scrollToBottom() {
           messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -448,7 +622,7 @@
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'retry';
-          btn.textContent = 'Tentar de novo';
+          btn.textContent = t('retry');
           btn.addEventListener('click', function () {
             div.remove();
             ask(question);
@@ -461,17 +635,17 @@
 
         function showTyping() {
           hideTyping();
-          var t = document.createElement('div');
-          t.className = 'typing';
-          t.id = 'typing';
-          t.setAttribute('aria-label', 'Lumora está escrevendo');
-          t.innerHTML = '<i></i><i></i><i></i>';
-          messagesEl.appendChild(t);
+          var el = document.createElement('div');
+          el.className = 'typing';
+          el.id = 'typing';
+          el.setAttribute('aria-label', t('typingAria'));
+          el.innerHTML = '<i></i><i></i><i></i>';
+          messagesEl.appendChild(el);
           scrollToBottom();
         }
         function hideTyping() {
-          var t = document.getElementById('typing');
-          if (t) t.remove();
+          var el = document.getElementById('typing');
+          if (el) el.remove();
         }
 
         function showWaiting() {
@@ -507,7 +681,7 @@
             var label = showWaiting();
             var remaining = seconds;
             function render() {
-              label.textContent = 'Só um instante, esperando liberar… tentando de novo em ' + remaining + 's.';
+              label.textContent = t('waiting')(remaining);
               scrollToBottom();
             }
             render();
@@ -540,7 +714,7 @@
           }, function (err) {
             if (timer) clearTimeout(timer);
             if (err && err.name === 'AbortError') {
-              var e = new Error('tempo limite de ' + Math.round(timeoutMs / 1000) + ' segundos esgotado, o serviço não respondeu a tempo');
+              var e = new Error(t('errTimeout')(Math.round(timeoutMs / 1000)));
               e.isTimeout = true;
               throw e;
             }
@@ -550,9 +724,9 @@
 
         function serverMessage(bodyText) {
           if (!bodyText) return '';
-          var t = String(bodyText).trim();
+          var txt = String(bodyText).trim();
           try {
-            var j = JSON.parse(t);
+            var j = JSON.parse(txt);
             if (j) {
               if (typeof j.error === 'string' && j.error) return j.error;
               if (j.error && typeof j.error.message === 'string' && j.error.message) return j.error.message;
@@ -560,7 +734,7 @@
               if (typeof j.detail === 'string' && j.detail) return j.detail;
             }
           } catch (e) {}
-          return t.replace(/\s+/g, ' ').slice(0, 220);
+          return txt.replace(/\s+/g, ' ').slice(0, 220);
         }
 
         function extractContent(data) {
@@ -602,7 +776,7 @@
               var data = null;
               try { data = JSON.parse(bodyText); } catch (e) { data = null; }
               var text = extractContent(data);
-              if (!text) throw new Error('o serviço respondeu, mas sem texto na resposta');
+              if (!text) throw new Error(t('errNoText'));
               return text;
             });
           });
@@ -623,7 +797,7 @@
               }
               var data = null;
               try { data = JSON.parse(bodyText); } catch (e) { data = null; }
-              if (!data) throw new Error('a API da Lumora respondeu, mas sem JSON válido');
+              if (!data) throw new Error(t('errLumoraNoJson'));
               if (data.error) {
                 var em = (typeof data.error === 'string') ? data.error : (data.error.message || JSON.stringify(data.error));
                 throw new Error(em);
@@ -631,16 +805,16 @@
               if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
               var fallbackText = extractContent(data);
               if (fallbackText) return fallbackText;
-              throw new Error('a API da Lumora respondeu, mas sem texto no campo reply');
+              throw new Error(t('errLumoraNoReply'));
             });
           });
         }
 
         function friendlyError(err) {
-          if (!err) return 'erro desconhecido';
+          if (!err) return t('errUnknown');
           if (err.isTimeout) return err.message;
           if (err.status) return err.message;
-          if (err instanceof TypeError) return 'falha de conexão com o serviço (' + err.message + ')';
+          if (err instanceof TypeError) return t('errConn')(err.message);
           return err.message ? String(err.message) : String(err);
         }
 
@@ -677,11 +851,11 @@
           hideWaiting();
           setBusy(false);
           history.pop();
-          var detail = 'Ops! A Lumora não conseguiu responder agora. ' +
-            'Motivo: API da Lumora — ' + friendlyError(lumoraErr) + '. ' +
-            'Reserva (Kilo) — ' + friendlyError(kiloErr) + '. ' +
-            'Reserva (Pollinations) — ' + friendlyError(polliErr) + '. ' +
-            'Toque em tentar de novo, por favor.';
+          var detail = t('errIntro') + ' ' +
+            t('errReason') + ': ' + t('errLumora') + ' — ' + friendlyError(lumoraErr) + '. ' +
+            t('errBackup') + ' (Kilo) — ' + friendlyError(kiloErr) + '. ' +
+            t('errBackup') + ' (Pollinations) — ' + friendlyError(polliErr) + '. ' +
+            t('errOutro');
           addError(question, detail);
           input.focus();
         }
@@ -742,14 +916,15 @@
           }
         });
 
-        var chips = suggestionsEl.querySelectorAll('.chip');
-        for (var i = 0; i < chips.length; i++) {
-          chips[i].addEventListener('click', function () {
+        var chipList = suggestionsEl.querySelectorAll('.chip');
+        for (var i = 0; i < chipList.length; i++) {
+          chipList[i].addEventListener('click', function () {
             send(this.textContent);
           });
         }
 
-        addMessage('Olá, Mirela! Eu sou a Lumora, sua assistente de criação. Posso te ajudar com ideias de imagens, vídeos, legendas, textos e muito mais. É grátis e não precisa de login: é só escrever sua mensagem aqui embaixo. O que você quer criar hoje?', 'ai');
+        applyLang();
+        greetingEl = addMessage(t('greeting'), 'ai');
       })();
     </script>
   </body>

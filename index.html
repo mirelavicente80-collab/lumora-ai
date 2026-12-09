@@ -34,6 +34,8 @@
     }
     .card a { color: inherit; text-decoration: none; display: block; }
     .card .open { color: #a9a8ff; font-size: 14px; font-weight: bold; margin-top: 14px; display: block; }
+    .lang-switch button { background: transparent; border: 1px solid #27345b; color: #c4c9e8; padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; margin-left: 6px; }
+    .lang-switch button.active { background: #6658ed; color: white; border-color: #6658ed; }
     .hero {
       text-align: center;
       padding: 100px 20px 65px;
@@ -102,20 +104,21 @@
   <header>
     <div class="logo">LUMORA</div>
     <nav>
-      <a href="#ferramentas">Ferramentas</a>
-      <a href="#sobre">Sobre</a>
-      <a href="plans.html">Planos</a>
+      <a href="#ferramentas" data-i18n="navTools">Ferramentas</a>
+      <a href="#sobre" data-i18n="navAbout">Sobre</a>
+      <a href="plans.html" data-i18n="navPlans">Planos</a>
+      <span class="lang-switch"><button id="langPt" class="active" onclick="setLang('pt')">PT</button><button id="langEn" onclick="setLang('en')">EN</button></span>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="sobre">
       <div class="tag">THE FUTURE OF CREATION</div>
-      <h1>Imagine sem limites.</h1>
-      <p>Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.</p>
+      <h1 data-i18n="heroTitle">Imagine sem limites.</h1>
+      <p><span data-i18n="heroSub">Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.</span></p>
       <div class="actions">
         <button onclick="document.getElementById('ferramentas').scrollIntoView({behavior:'smooth'})">
-          Explorar a LUMORA
+          <span data-i18n="heroBtn">Explorar a LUMORA</span>
         </button>
       </div>
     </section>
@@ -125,33 +128,41 @@
         <a href="images.html">
         <div class="icon">✦</div>
         <h2>AI Images</h2>
-        <p>Transforme suas ideias em imagens incríveis com inteligência artificial.</p>
-        <span class="open">Criar imagens →</span>
+        <p><span data-i18n="cardImages">Transforme suas ideias em imagens incríveis com inteligência artificial.</span></p>
+        <span class="open"><span data-i18n="openImages">Criar imagens →</span></span>
         </a>
       </article>
       <article class="card">
         <div class="icon">▶</div>
         <h2>AI Video</h2>
-        <p>Dê vida às suas ideias com vídeos criativos e cinematográficos.</p>
+        <p><span data-i18n="cardVideo">Dê vida às suas ideias com vídeos criativos e cinematográficos.</span></p>
       </article>
       <article class="card">
         <div class="icon">◈</div>
         <h2>Creative Studio</h2>
-        <p>Um espaço para organizar e desenvolver suas criações.</p>
+        <p><span data-i18n="cardStudio">Um espaço para organizar e desenvolver suas criações.</span></p>
       </article>
       <article class="card">
         <a href="chat.html">
         <div class="icon">✧</div>
         <h2>AI Assistant</h2>
-        <p>Uma assistente inteligente para ajudar a desenvolver suas ideias.</p>
-        <span class="open">Conversar →</span>
+        <p><span data-i18n="cardAssistant">Uma assistente inteligente para ajudar a desenvolver suas ideias.</span></p>
+        <span class="open"><span data-i18n="openChat">Conversar →</span></span>
         </a>
       </article>
     </section>
   </main>
 
   <footer>
-    LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE. | <a href="plans.html" style="color:#a9a8ff;">Ver planos</a>
+    <span data-i18n="footer">LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.</span> | <a href="plans.html" style="color:#a9a8ff;" data-i18n="footerPlans">Ver planos</a>
   </footer>
+
+<script>
+const I18N = {
+pt: {navTools:'Ferramentas',navAbout:'Sobre',navPlans:'Planos',heroTitle:'Imagine sem limites.',heroSub:'Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.',heroBtn:'Explorar a LUMORA',cardImages:'Transforme suas ideias em imagens incríveis com inteligência artificial.',openImages:'Criar imagens →',cardVideo:'Dê vida às suas ideias com vídeos criativos e cinematográficos.',cardStudio:'Um espaço para organizar e desenvolver suas criações.',cardAssistant:'Uma assistente inteligente para ajudar a desenvolver suas ideias.',openChat:'Conversar →',footer:'LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.',footerPlans:'Ver planos'},
+en: {navTools:'Tools',navAbout:'About',navPlans:'Plans',heroTitle:'Imagine without limits.',heroSub:'Turn your ideas into images, videos and extraordinary content with the power of artificial intelligence.',heroBtn:'Explore LUMORA',cardImages:'Turn your ideas into amazing images with artificial intelligence.',openImages:'Create images →',cardVideo:'Bring your ideas to life with creative, cinematic videos.',cardStudio:'A space to organize and develop your creations.',cardAssistant:'A smart assistant to help you develop your ideas.',openChat:'Chat →',footer:'LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.',footerPlans:'See plans'}
+};
+function setLang(l){const d=I18N[l];document.documentElement.lang=l==='pt'?'pt-BR':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});document.getElementById('langPt').classList.toggle('active',l==='pt');document.getElementById('langEn').classList.toggle('active',l==='en');}
+</script>
 </body>
 </html>
