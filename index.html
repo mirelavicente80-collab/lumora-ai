@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMORA AI | Imagine. Create. Evolve.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #070b1c;
+      color: white;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      border-bottom: 1px solid #20294b;
+    }
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      color: #a9a8ff;
+    }
+    nav a {
+      color: #c4c9e8;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px 65px;
+    }
+    .tag {
+      color: #a9a8ff;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      margin: 25px 0;
+      background: linear-gradient(90deg, #fff, #8d8aff, #53cfff);
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: #aeb8d8;
+      line-height: 1.8;
+      max-width: 580px;
+      margin: auto;
+    }
+    .actions { margin-top: 35px; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 15px 25px;
+      background: linear-gradient(90deg, #6658ed, #287eea);
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      padding: 30px 8% 80px;
+    }
+    .card {
+      background: #101831;
+      border: 1px solid #27345b;
+      border-radius: 16px;
+      padding: 30px;
+      transition: .2s;
+    }
+    .card:hover { border-color: #7771ff; transform: translateY(-4px); }
+    .card .icon { font-size: 32px; }
+    .card h2 { margin: 18px 0 10px; font-size: 20px; }
+    .card p { color: #aeb8d8; line-height: 1.6; font-size: 14px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #7782a7;
+      border-top: 1px solid #20294b;
+      font-size: 12px;
+    }
+    @media(max-width: 600px) {
+      header { flex-direction: column; gap: 20px; }
+      nav a { margin: 0 7px; }
+      .hero { padding-top: 75px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">LUMORA</div>
+    <nav>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="sobre">
+      <div class="tag">THE FUTURE OF CREATION</div>
+      <h1>Imagine sem limites.</h1>
+      <p>Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.</p>
+      <div class="actions">
+        <button onclick="document.getElementById('ferramentas').scrollIntoView({behavior:'smooth'})">
+          Explorar a LUMORA
+        </button>
+      </div>
+    </section>
+
+    <section class="cards" id="ferramentas">
+      <article class="card">
+        <div class="icon">✦</div>
+        <h2>AI Images</h2>
+        <p>Transforme suas ideias em imagens incríveis com inteligência artificial.</p>
+      </article>
+      <article class="card">
+        <div class="icon">▶</div>
+        <h2>AI Video</h2>
+        <p>Dê vida às suas ideias com vídeos criativos e cinematográficos.</p>
+      </article>
+      <article class="card">
+        <div class="icon">◈</div>
+        <h2>Creative Studio</h2>
+        <p>Um espaço para organizar e desenvolver suas criações.</p>
+      </article>
+      <article class="card">
+        <div class="icon">✧</div>
+        <h2>AI Assistant</h2>
+        <p>Uma assistente inteligente para ajudar a desenvolver suas ideias.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.
+  </footer>
+</body>
+</html>
