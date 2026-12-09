@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Lumora AI Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070b1c;
+        --card: #101831;
+        --card-2: #0c1229;
+        --line: rgba(139, 152, 255, 0.16);
+        --line-strong: rgba(139, 152, 255, 0.3);
+        --text: #eef1ff;
+        --muted: #9aa3c7;
+        --muted-2: #6f78a3;
+        --violet: #7c5cff;
+        --purple: #a855f7;
+        --blue: #38bdf8;
+        --grad: linear-gradient(92deg, #8b5cf6 0%, #6366f1 48%, #38bdf8 100%);
+        --bubble-ai: #151d3d;
+        --danger: #fda4af;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(720px 420px at 85% -80px, rgba(124, 92, 255, 0.22), transparent 65%),
+          radial-gradient(620px 380px at -120px 30%, rgba(56, 189, 248, 0.1), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, textarea { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 20px 18px 40px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0 10px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.32em;
+        font-size: 0.95rem;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-decoration: none;
+        padding: 8px 0;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        padding: 9px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(16, 24, 49, 0.6);
+        transition: color .18s ease, border-color .18s ease;
+      }
+      .back-link:hover { color: var(--text); border-color: var(--line-strong); }
+      .back-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .back-link svg { flex: none; }
+
+      /* ---------- Hero ---------- */
+      .hero { text-align: center; padding: 26px 6px 22px; }
+      .hero .kicker {
+        margin: 0 0 12px;
+        font-size: 0.72rem;
+        letter-spacing: 0.34em;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 6.4vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      .hero h1 .grad {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p {
+        margin: 14px auto 0;
+        max-width: 560px;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.55;
+      }
+
+      /* ---------- Chat card ---------- */
+      .chat-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(2, 4, 14, 0.5);
+      }
+      .chat-head {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .avatar {
+        width: 38px; height: 38px;
+        border-radius: 12px;
+        background: var(--grad);
+        display: grid; place-items: center;
+        color: #fff;
+        flex: none;
+      }
+      .chat-head .who { line-height: 1.25; }
+      .chat-head .who strong { font-size: 0.98rem; font-weight: 700; display: block; }
+      .chat-head .who span { font-size: 0.82rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; display: inline-block; }
+
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 18px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 300px;
+        max-height: 52dvh;
+        scroll-behavior: smooth;
+      }
+      .messages::-webkit-scrollbar { width: 8px; }
+      .messages::-webkit-scrollbar-thumb { background: rgba(139,152,255,.25); border-radius: 8px; }
+
+      .msg {
+        max-width: 82%;
+        padding: 12px 16px;
+        border-radius: 16px;
+        line-height: 1.55;
+        font-size: 0.98rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        animation: rise .25s ease both;
+      }
+      @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .msg { animation: none; } .messages { scroll-behavior: auto; } }
+      .msg.ai {
+        align-self: flex-start;
+        background: var(--bubble-ai);
+        border: 1px solid var(--line);
+        border-bottom-left-radius: 5px;
+      }
+      .msg.user {
+        align-self: flex-end;
+        background: var(--grad);
+        color: #fff;
+        border-bottom-right-radius: 5px;
+      }
+      .msg.error {
+        align-self: flex-start;
+        background: rgba(244, 63, 94, 0.1);
+        border: 1px solid rgba(253, 164, 175, 0.35);
+        color: #fecdd3;
+        border-bottom-left-radius: 5px;
+      }
+      .msg .retry {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 8px 14px;
+        min-height: 2.25rem;
+        border-radius: 999px;
+        border: 1px solid rgba(253, 164, 175, 0.5);
+        background: transparent;
+        color: #ffe4e6;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .msg .retry:hover { background: rgba(253, 164, 175, 0.12); }
+
+      .typing {
+        align-self: flex-start;
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        padding: 14px 16px;
+        background: var(--bubble-ai);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        border-bottom-left-radius: 5px;
+      }
+      .typing i {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--muted);
+        animation: blink 1.2s infinite ease-in-out;
+      }
+      .typing i:nth-child(2) { animation-delay: .18s; }
+      .typing i:nth-child(3) { animation-delay: .36s; }
+      @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+      @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
+
+      /* ---------- Suggestions ---------- */
+      .suggestions {
+        padding: 6px 18px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .suggestions .lbl { width: 100%; font-size: 0.8rem; color: var(--muted-2); margin-bottom: 2px; }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 9px 14px;
+        min-height: 2.25rem;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: border-color .18s ease, background .18s ease;
+        text-align: left;
+      }
+      .chip:hover { border-color: var(--line-strong); background: #131c3f; }
+      .chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+      /* ---------- Waiting (limite temporário) ---------- */
+      .waiting {
+        align-self: flex-start;
+        display: inline-flex;
+        gap: 9px;
+        align-items: center;
+        padding: 13px 16px;
+        background: var(--bubble-ai);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        border-bottom-left-radius: 5px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.45;
+      }
+      .waiting .spin {
+        width: 15px; height: 15px;
+        border-radius: 50%;
+        border: 2px solid rgba(139, 152, 255, 0.3);
+        border-top-color: var(--blue);
+        animation: spin 0.9s linear infinite;
+        flex: none;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .waiting .spin { animation: none; } }
+
+      /* ---------- Composer ---------- */
+      .composer {
+        border-top: 1px solid var(--line);
+        padding: 14px 14px 10px;
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .composer-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+      }
+      .composer textarea {
+        flex: 1;
+        resize: none;
+        border: 1px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 1rem;
+        line-height: 1.45;
+        max-height: 130px;
+        min-height: 48px;
+      }
+      .composer textarea::placeholder { color: var(--muted-2); }
+      .composer textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.22); }
+      .send-btn {
+        flex: none;
+        width: 48px; height: 48px;
+        border: none;
+        border-radius: 14px;
+        background: var(--grad);
+        color: #fff;
+        display: grid; place-items: center;
+        cursor: pointer;
+        transition: opacity .18s ease, transform .12s ease;
+      }
+      .send-btn:hover { opacity: .92; }
+      .send-btn:active { transform: scale(.96); }
+      .send-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+      .send-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .hint {
+        margin: 9px 4px 2px;
+        font-size: 0.8rem;
+        color: var(--muted-2);
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .foot {
+        text-align: center;
+        color: var(--muted-2);
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        padding: 20px 0 0;
+      }
+
+      @media (max-width: 560px) {
+        .wrap { padding: 14px 12px 28px; }
+        .msg { max-width: 90%; }
+        .messages { max-height: 48dvh; padding: 16px 13px 6px; }
+        .suggestions { padding: 4px 13px 12px; }
+        .hero { padding: 18px 2px 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="Lumora AI — página inicial">LUMORA</a>
+        <a class="back-link" href="index.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Voltar para a página inicial
+        </a>
+      </div>
+
+      <header class="hero">
+        <p class="kicker">AI Assistant</p>
+        <h1>Imagine <span class="grad">sem limites.</span></h1>
+        <p>Converse com a Lumora: peça ideias, textos, legendas, roteiros e ajuda para criar imagens e vídeos incríveis.</p>
+      </header>
+
+      <section class="chat-card" aria-label="Conversa com a Lumora">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2z"/><path d="M19 15l.85 2.4L22.5 18.5l-2.65.85L19 22l-.85-2.65L15.5 18.5l2.65-1.1L19 15z" opacity=".75"/></svg>
+          </div>
+          <div class="who">
+            <strong>Lumora</strong>
+            <span><span class="dot" aria-hidden="true"></span> Assistente de criação · grátis, sem login</span>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens da conversa"></div>
+
+        <div class="suggestions" id="suggestions">
+          <span class="lbl">Toque em uma ideia para começar:</span>
+          <button type="button" class="chip">Me dê uma ideia de imagem para gerar</button>
+          <button type="button" class="chip">Escreva uma legenda criativa para Instagram</button>
+          <button type="button" class="chip">Crie um roteiro curto de vídeo</button>
+          <button type="button" class="chip">Me ajude a ter ideias de conteúdo</button>
+        </div>
+
+        <form class="composer" id="composer">
+          <div class="composer-row">
+            <label for="input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Escreva sua mensagem</label>
+            <textarea id="input" rows="1" placeholder="Escreva sua mensagem…" autocomplete="off"></textarea>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar mensagem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+          <p class="hint">Grátis e sem login: é só escrever e enviar. Enter envia, Shift + Enter quebra a linha.</p>
+        </form>
+      </section>
+
+      <p class="foot">LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.</p>
+    </div>
+
+    <script>
+      (function () {
+        var messagesEl = document.getElementById('messages');
+        var form = document.getElementById('composer');
+        var input = document.getElementById('input');
+        var sendBtn = document.getElementById('sendBtn');
+        var suggestionsEl = document.getElementById('suggestions');
+
+        var SYSTEM = 'Você é a Lumora, a assistente inteligente da plataforma Lumora AI, criada para ajudar a criar imagens, vídeos e conteúdos. Responda sempre em português brasileiro, de forma simpática, clara e útil. Quando pedirem ideias de imagens ou vídeos, descreva prompts detalhados que a pessoa possa usar.';
+
+        var LUMORA_URL = 'https://script.google.com/macros/s/AKfycbxb6MMoUhQXQaykhTEnQBT5CwIYaKQvEnrscV5ibqLyxi2NgOUZw5DtPOdirYVqhB8s/exec';
+        var LUMORA_TIMEOUT_MS = 40000;
+        var KILO_URL = 'https://api.kilo.ai/api/gateway/v1/chat/completions';
+        var KILO_MODEL = 'kilo-auto/free';
+        var KILO_TIMEOUT_MS = 25000;
+        var POLLI_URL = 'https://text.pollinations.ai/openai/v1/chat/completions';
+        var POLLI_MODEL = 'openai-fast';
+        var POLLI_TIMEOUT_MS = 45000;
+        var POLLI_MAX_402_RETRIES = 3;
+        var POLLI_DEFAULT_WAIT_S = 45;
+
+        var busy = false;
+        var history = [{ role: 'system', content: SYSTEM }];
+
+        function scrollToBottom() {
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function addMessage(text, who) {
+          var div = document.createElement('div');
+          div.className = 'msg ' + who;
+          div.textContent = text;
+          messagesEl.appendChild(div);
+          scrollToBottom();
+          return div;
+        }
+
+        function addError(question, detailText) {
+          var div = document.createElement('div');
+          div.className = 'msg error';
+          var p = document.createElement('span');
+          p.textContent = detailText;
+          div.appendChild(p);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'retry';
+          btn.textContent = 'Tentar de novo';
+          btn.addEventListener('click', function () {
+            div.remove();
+            ask(question);
+          });
+          div.appendChild(document.createElement('br'));
+          div.appendChild(btn);
+          messagesEl.appendChild(div);
+          scrollToBottom();
+        }
+
+        function showTyping() {
+          hideTyping();
+          var t = document.createElement('div');
+          t.className = 'typing';
+          t.id = 'typing';
+          t.setAttribute('aria-label', 'Lumora está escrevendo');
+          t.innerHTML = '<i></i><i></i><i></i>';
+          messagesEl.appendChild(t);
+          scrollToBottom();
+        }
+        function hideTyping() {
+          var t = document.getElementById('typing');
+          if (t) t.remove();
+        }
+
+        function showWaiting() {
+          hideWaiting();
+          var w = document.createElement('div');
+          w.className = 'waiting';
+          w.id = 'waiting';
+          var spin = document.createElement('span');
+          spin.className = 'spin';
+          spin.setAttribute('aria-hidden', 'true');
+          var label = document.createElement('span');
+          label.id = 'waitingLabel';
+          w.appendChild(spin);
+          w.appendChild(label);
+          messagesEl.appendChild(w);
+          scrollToBottom();
+          return label;
+        }
+        function hideWaiting() {
+          var w = document.getElementById('waiting');
+          if (w) w.remove();
+        }
+
+        function setBusy(v) {
+          busy = v;
+          sendBtn.disabled = v;
+          input.disabled = v;
+        }
+
+        function waitCountdown(seconds) {
+          return new Promise(function (resolve) {
+            hideTyping();
+            var label = showWaiting();
+            var remaining = seconds;
+            function render() {
+              label.textContent = 'Só um instante, esperando liberar… tentando de novo em ' + remaining + 's.';
+              scrollToBottom();
+            }
+            render();
+            var iv = setInterval(function () {
+              remaining--;
+              if (remaining <= 0) {
+                clearInterval(iv);
+                hideWaiting();
+                showTyping();
+                resolve();
+              } else {
+                render();
+              }
+            }, 1000);
+          });
+        }
+
+        function fetchWithTimeout(url, options, timeoutMs) {
+          var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var timer = null;
+          var opts = {};
+          for (var k in options) { if (Object.prototype.hasOwnProperty.call(options, k)) opts[k] = options[k]; }
+          if (controller) {
+            opts.signal = controller.signal;
+            timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+          }
+          return fetch(url, opts).then(function (res) {
+            if (timer) clearTimeout(timer);
+            return res;
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            if (err && err.name === 'AbortError') {
+              var e = new Error('tempo limite de ' + Math.round(timeoutMs / 1000) + ' segundos esgotado, o serviço não respondeu a tempo');
+              e.isTimeout = true;
+              throw e;
+            }
+            throw err;
+          });
+        }
+
+        function serverMessage(bodyText) {
+          if (!bodyText) return '';
+          var t = String(bodyText).trim();
+          try {
+            var j = JSON.parse(t);
+            if (j) {
+              if (typeof j.error === 'string' && j.error) return j.error;
+              if (j.error && typeof j.error.message === 'string' && j.error.message) return j.error.message;
+              if (typeof j.message === 'string' && j.message) return j.message;
+              if (typeof j.detail === 'string' && j.detail) return j.detail;
+            }
+          } catch (e) {}
+          return t.replace(/\s+/g, ' ').slice(0, 220);
+        }
+
+        function extractContent(data) {
+          if (!data) return '';
+          try {
+            var choice = data.choices && data.choices[0];
+            if (choice) {
+              var c = choice.message && choice.message.content;
+              if (typeof c === 'string' && c.trim()) return c.trim();
+              if (Array.isArray(c)) {
+                var parts = [];
+                for (var i = 0; i < c.length; i++) {
+                  var item = c[i];
+                  if (typeof item === 'string') parts.push(item);
+                  else if (item && typeof item.text === 'string') parts.push(item.text);
+                }
+                if (parts.length) return parts.join('\n').trim();
+              }
+              if (typeof choice.text === 'string' && choice.text.trim()) return choice.text.trim();
+            }
+          } catch (e) {}
+          return '';
+        }
+
+        function callApi(url, model, msgs, timeoutMs) {
+          return fetchWithTimeout(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: model, messages: msgs })
+          }, timeoutMs).then(function (res) {
+            return res.text().then(function (bodyText) {
+              if (!res.ok) {
+                var detail = serverMessage(bodyText);
+                var err = new Error('HTTP ' + res.status + (detail ? ' — ' + detail : ''));
+                err.status = res.status;
+                try { err.retryAfter = res.headers.get('Retry-After'); } catch (e) { err.retryAfter = null; }
+                throw err;
+              }
+              var data = null;
+              try { data = JSON.parse(bodyText); } catch (e) { data = null; }
+              var text = extractContent(data);
+              if (!text) throw new Error('o serviço respondeu, mas sem texto na resposta');
+              return text;
+            });
+          });
+        }
+
+        function callLumora(msgs) {
+          return fetchWithTimeout(LUMORA_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ messages: msgs })
+          }, LUMORA_TIMEOUT_MS).then(function (res) {
+            return res.text().then(function (bodyText) {
+              if (!res.ok) {
+                var detail = serverMessage(bodyText);
+                var err = new Error('HTTP ' + res.status + (detail ? ' — ' + detail : ''));
+                err.status = res.status;
+                throw err;
+              }
+              var data = null;
+              try { data = JSON.parse(bodyText); } catch (e) { data = null; }
+              if (!data) throw new Error('a API da Lumora respondeu, mas sem JSON válido');
+              if (data.error) {
+                var em = (typeof data.error === 'string') ? data.error : (data.error.message || JSON.stringify(data.error));
+                throw new Error(em);
+              }
+              if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
+              var fallbackText = extractContent(data);
+              if (fallbackText) return fallbackText;
+              throw new Error('a API da Lumora respondeu, mas sem texto no campo reply');
+            });
+          });
+        }
+
+        function friendlyError(err) {
+          if (!err) return 'erro desconhecido';
+          if (err.isTimeout) return err.message;
+          if (err.status) return err.message;
+          if (err instanceof TypeError) return 'falha de conexão com o serviço (' + err.message + ')';
+          return err.message ? String(err.message) : String(err);
+        }
+
+        function callPollinations(msgs) {
+          var attempts = 0;
+          function tryOnce() {
+            attempts++;
+            return callApi(POLLI_URL, POLLI_MODEL, msgs, POLLI_TIMEOUT_MS).catch(function (err) {
+              if (err && err.status === 402 && attempts <= POLLI_MAX_402_RETRIES) {
+                var wait = POLLI_DEFAULT_WAIT_S;
+                if (err.retryAfter) {
+                  var ra = parseInt(err.retryAfter, 10);
+                  if (!isNaN(ra) && ra > 0 && ra <= 120) wait = ra;
+                }
+                return waitCountdown(wait).then(tryOnce);
+              }
+              throw err;
+            });
+          }
+          return tryOnce();
+        }
+
+        function finishOk(text) {
+          hideTyping();
+          hideWaiting();
+          setBusy(false);
+          history.push({ role: 'assistant', content: text });
+          addMessage(text, 'ai');
+          input.focus();
+        }
+
+        function finishFail(question, lumoraErr, kiloErr, polliErr) {
+          hideTyping();
+          hideWaiting();
+          setBusy(false);
+          history.pop();
+          var detail = 'Ops! A Lumora não conseguiu responder agora. ' +
+            'Motivo: API da Lumora — ' + friendlyError(lumoraErr) + '. ' +
+            'Reserva (Kilo) — ' + friendlyError(kiloErr) + '. ' +
+            'Reserva (Pollinations) — ' + friendlyError(polliErr) + '. ' +
+            'Toque em tentar de novo, por favor.';
+          addError(question, detail);
+          input.focus();
+        }
+
+        function ask(question) {
+          if (busy || !question) return;
+          setBusy(true);
+          showTyping();
+          history.push({ role: 'user', content: question });
+          var msgs = history.length > 13 ? [history[0]].concat(history.slice(-12)) : history.slice();
+
+          callLumora(msgs)
+            .then(function (text) {
+              finishOk(text);
+            })
+            .catch(function (lumoraErr) {
+              callApi(KILO_URL, KILO_MODEL, msgs, KILO_TIMEOUT_MS)
+                .then(function (text) {
+                  finishOk(text);
+                })
+                .catch(function (kiloErr) {
+                  callPollinations(msgs)
+                    .then(function (text) {
+                      finishOk(text);
+                    })
+                    .catch(function (polliErr) {
+                      finishFail(question, lumoraErr, kiloErr, polliErr);
+                    });
+                });
+            });
+        }
+
+        function send(text) {
+          var question = (text || '').trim();
+          if (!question || busy) return;
+          addMessage(question, 'user');
+          if (suggestionsEl) suggestionsEl.style.display = 'none';
+          input.value = '';
+          autoGrow();
+          ask(question);
+        }
+
+        function autoGrow() {
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 130) + 'px';
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          send(input.value);
+        });
+
+        input.addEventListener('input', autoGrow);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            send(input.value);
+          }
+        });
+
+        var chips = suggestionsEl.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener('click', function () {
+            send(this.textContent);
+          });
+        }
+
+        addMessage('Olá, Mirela! Eu sou a Lumora, sua assistente de criação. Posso te ajudar com ideias de imagens, vídeos, legendas, textos e muito mais. É grátis e não precisa de login: é só escrever sua mensagem aqui embaixo. O que você quer criar hoje?', 'ai');
+      })();
+    </script>
+  </body>
+</html>

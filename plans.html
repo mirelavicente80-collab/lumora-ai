@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Planos — Lumora AI</title>
+    <style>
+      :root{
+        --bg:#070b1c;
+        --card:#101831;
+        --card-2:#0d1429;
+        --border:rgba(148,163,255,.16);
+        --border-strong:rgba(167,139,250,.45);
+        --text:#f2f3ff;
+        --muted:#a7aed1;
+        --muted-2:#8b93b8;
+        --violet:#8b5cf6;
+        --blue:#3b82f6;
+        --radius:20px;
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+      body{
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+        min-height:100vh;
+      }
+      a{color:inherit;text-decoration:none}
+      button,[role="button"],a.btn{min-height:44px}
+
+      /* Header — mesmo visual da página inicial */
+      .topbar{
+        max-width:1120px;margin:0 auto;
+        padding:20px 20px 8px;
+        display:flex;align-items:center;justify-content:space-between;gap:16px;
+      }
+      .brand{
+        font-weight:800;letter-spacing:.22em;font-size:18px;
+        color:#c4b5fd;text-transform:uppercase;
+      }
+      .brand span{color:#93c5fd}
+      .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+      .nav a{
+        font-size:14px;color:var(--muted);padding:10px 12px;border-radius:999px;line-height:1;
+        min-height:36px;display:inline-flex;align-items:center;
+      }
+      .nav a.active{color:white;background:rgba(255,255,255,.06)}
+      .nav a:hover{color:white}
+
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+
+      .back{
+        display:inline-flex;align-items:center;gap:8px;
+        color:var(--muted);font-size:14px;padding:10px 2px;margin-top:10px;min-height:36px;
+      }
+      .back:hover{color:white}
+
+      .hero{text-align:center;padding:28px 8px 10px;max-width:720px;margin:0 auto}
+      .hero h1{
+        margin:0;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.03em;font-weight:800;
+      }
+      .hero h1 .grad{
+        background:linear-gradient(92deg,#ffffff 0%,#c4b5fd 38%,#818cf8 68%,#60a5fa 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .hero p{margin:16px auto 0;color:var(--muted);font-size:17px;line-height:1.6;max-width:560px}
+
+      /* Plans */
+      .plans{
+        margin-top:36px;
+        display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;
+      }
+      .card{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        padding:28px 26px 26px;
+        display:flex;flex-direction:column;
+        position:relative;
+      }
+      .card.featured{
+        border-color:var(--border-strong);
+        background:linear-gradient(180deg,#141c3a 0%, var(--card) 42%);
+        box-shadow:0 20px 50px rgba(0,0,0,.35), 0 0 0 1px rgba(139,92,246,.08);
+      }
+      .badge{
+        position:absolute;top:18px;right:18px;
+        font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+        padding:6px 10px;border-radius:999px;line-height:1;
+      }
+      .badge-free{background:rgba(255,255,255,.07);color:#d6daf3;border:1px solid rgba(255,255,255,.08)}
+      .badge-paid{background:linear-gradient(90deg,var(--violet),var(--blue));color:white;border:none}
+
+      .plan-name{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd2ff}
+      .card.featured .plan-name{color:#ddd6fe}
+      .desc{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.55;min-height:46px}
+
+      .price{margin-top:20px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+      .price strong{font-size:42px;line-height:1;letter-spacing:-.03em;font-weight:800}
+      .price span{color:var(--muted-2);font-size:14px}
+      .price-note{margin-top:6px;color:var(--muted-2);font-size:13px}
+
+      .divider{height:1px;background:rgba(255,255,255,.07);margin:22px 0 18px}
+
+      ul.features{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;flex:1}
+      ul.features li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.5;color:#e6e8f8}
+      ul.features li.muted{color:var(--muted)}
+      .check{
+        flex:0 0 20px;width:20px;height:20px;border-radius:50%;
+        display:grid;place-items:center;margin-top:1px;
+        background:rgba(139,92,246,.16);color:#c4b5fd;border:1px solid rgba(139,92,246,.22);
+      }
+      .card.featured .check{background:rgba(59,130,246,.18);color:#bfdbfe;border-color:rgba(59,130,246,.25)}
+      .check svg{width:11px;height:11px;display:block}
+
+      .btn{
+        margin-top:26px;width:100%;
+        display:inline-flex;align-items:center;justify-content:center;
+        padding:14px 18px;border-radius:12px;font-weight:700;font-size:15px;line-height:1;
+        border:1px solid transparent;cursor:pointer;text-align:center;
+      }
+      .btn-primary{
+        background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;
+        box-shadow:0 10px 24px rgba(124,58,237,.28);
+      }
+      .btn-primary:hover{filter:brightness(1.07)}
+      .btn-ghost{
+        background:rgba(255,255,255,.04);color:#eef0ff;border-color:rgba(255,255,255,.1);
+      }
+      .btn-disabled{
+        background:rgba(255,255,255,.05);color:var(--muted);border-color:rgba(255,255,255,.07);cursor:default;
+      }
+      .btn small{font-weight:500;opacity:.85}
+
+      .note{
+        margin:22px auto 0;max-width:680px;text-align:center;color:var(--muted-2);font-size:14px;line-height:1.6;padding:0 8px;
+      }
+      .note strong{color:#d6daf3;font-weight:600}
+
+      footer{
+        border-top:1px solid rgba(255,255,255,.06);
+        margin-top:48px;padding:22px 20px 8px;text-align:center;
+        color:var(--muted-2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+      }
+
+      @media (max-width:720px){
+        .topbar{padding:16px 16px 4px;gap:8px;flex-wrap:nowrap}
+        .brand{font-size:15px;letter-spacing:.18em}
+        .nav{gap:2px;flex-wrap:nowrap}
+        .nav a{font-size:13px;padding:8px 8px}
+        .wrap{padding-left:16px;padding-right:16px}
+        .plans{grid-template-columns:1fr}
+        .hero{padding-top:18px;text-align:left}
+        .hero p{margin-left:0}
+        .hero h1{font-size:40px}
+        .desc{min-height:0}
+        .card{padding:24px 20px 22px}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Lumora — página inicial">LUMORA</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html">Ferramentas</a>
+        <a href="index.html">Sobre</a>
+        <a href="#" class="active" aria-current="page">Planos</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <a class="back" href="index.html">← Voltar para a página inicial</a>
+
+      <section class="hero">
+        <h1>Planos para <span class="grad">todos.</span></h1>
+        <p>Comece de graça, sem cadastro, para testar o chat e as imagens. Quando precisar de mais velocidade e qualidade, o plano Pago libera tudo.</p>
+      </section>
+
+      <section class="plans" aria-label="Planos do Lumora AI">
+        <!-- Grátis -->
+        <article class="card">
+          <span class="badge badge-free">Para testar</span>
+          <div class="plan-name">Grátis</div>
+          <p class="desc">Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.</p>
+
+          <div class="price">
+            <strong>R$ 0</strong>
+            <span>/ para sempre</span>
+          </div>
+          <p class="price-note">Sem cadastro e sem chave de API.</p>
+
+          <div class="divider"></div>
+
+          <ul class="features">
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Chat com IA em português</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Geração de imagens gratuita</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Ideal para testar e aprender</span>
+            </li>
+            <li class="muted">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Com limite de uso — uma geração por vez</span>
+            </li>
+            <li class="muted">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Mais devagar, com uma pausa entre as gerações</span>
+            </li>
+          </ul>
+
+          <a class="btn btn-primary" href="index.html">Começar grátis</a>
+        </article>
+
+        <!-- Pago -->
+        <article class="card featured">
+          <span class="badge badge-paid">Em breve</span>
+          <div class="plan-name">Pago</div>
+          <p class="desc">Para quem cria todo dia e quer mais, sem espera e com qualidade maior.</p>
+
+          <div class="price">
+            <strong>Em breve</strong>
+          </div>
+          <p class="price-note">Preço será anunciado no lançamento.</p>
+
+          <div class="divider"></div>
+
+          <ul class="features">
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Tudo do plano Grátis</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Muito mais gerações de chat e imagens</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Mais rápido, sem espera</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Imagens em qualidade maior</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Geração de vídeo</span>
+            </li>
+          </ul>
+
+          <button class="btn btn-disabled" type="button" disabled aria-disabled="true">Em breve</button>
+        </article>
+      </section>
+
+      <p class="note">O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
+
+      <footer>Lumora AI © 2026 &nbsp;|&nbsp; Imagine. Create. Evolve.</footer>
+    </main>
+  </body>
+</html>
