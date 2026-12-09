@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Lumora AI Video — Criador de vídeos grátis</title>
-    <meta name="description" content="Descreva uma cena e a Lumora AI cria um vídeo de verdade no seu navegador. Grátis, sem cadastro." />
+    <meta name="description" content="Descreva uma cena e a Lumora AI cria um vídeo animado com movimento e narração por voz. Grátis, sem cadastro." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -51,7 +51,6 @@
       :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-      /* ---------- header ---------- */
       header.site {
         position: sticky; top: 0; z-index: 40;
         backdrop-filter: blur(14px);
@@ -89,14 +88,12 @@
       .back-link:hover { color: var(--text); background: rgba(124, 92, 255, 0.12); }
       @media (max-width: 420px) { .wordmark { letter-spacing: 0.22em; font-size: 15px; } .lang-switch button { padding: 6px 10px; } .back-link span.lbl { display: none; } }
 
-      /* ---------- hero ---------- */
       .hero { padding: 52px 0 8px; text-align: center; }
       .hero .over { letter-spacing: 0.32em; font-size: 11.5px; font-weight: 700; color: var(--violet-soft); margin: 0 0 14px; }
       .hero h1 { font-size: clamp(38px, 7vw, 62px); line-height: 1.06; margin: 0 0 16px; font-weight: 800; }
       .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .hero p.lead { color: var(--muted); font-size: clamp(16px, 2.4vw, 18.5px); max-width: 640px; margin: 0 auto; }
+      .hero p.lead { color: var(--muted); font-size: clamp(16px, 2.4vw, 18.5px); max-width: 680px; margin: 0 auto; }
 
-      /* ---------- studio ---------- */
       .studio {
         margin-top: 34px;
         background: linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -109,16 +106,17 @@
 
       .field-label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 8px; }
       .field-label .hint { color: var(--muted-2); font-weight: 500; font-size: 12.5px; }
-      textarea#prompt, input#titleText {
+      textarea#prompt, textarea#narrationText, input#titleText {
         width: 100%;
         background: #08081d; color: var(--text);
         border: 1px solid var(--line-strong); border-radius: 14px;
         padding: 13px 14px; font: inherit; font-size: 15.5px; line-height: 1.5;
       }
       textarea#prompt { min-height: 96px; resize: vertical; }
+      textarea#narrationText { min-height: 76px; resize: vertical; }
       input#titleText { min-height: 48px; }
-      textarea#prompt::placeholder, input#titleText::placeholder { color: var(--muted-2); }
-      textarea#prompt:focus, input#titleText:focus { border-color: var(--violet); outline: none; box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25); }
+      textarea#prompt::placeholder, textarea#narrationText::placeholder, input#titleText::placeholder { color: var(--muted-2); }
+      textarea#prompt:focus, textarea#narrationText:focus, input#titleText:focus { border-color: var(--violet); outline: none; box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25); }
       .prompt-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 10px; }
       .char-count { color: var(--muted-2); font-size: 12.5px; }
       .btn-ghost {
@@ -143,6 +141,73 @@
       .chip small { display: block; font-size: 11.5px; font-weight: 500; opacity: 0.8; }
       .field-note { margin: 8px 2px 0; color: var(--muted-2); font-size: 12.5px; }
 
+      /* narration */
+      .narration-box {
+        margin-top: 20px;
+        background: rgba(124,92,255,0.07);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .narration-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+      .btn-listen {
+        background: var(--grad); color: #fff; border: none; border-radius: 999px;
+        padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px;
+        display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 6px 18px rgba(124,92,255,0.30);
+      }
+      .btn-listen:hover { filter: brightness(1.08); }
+      .btn-listen.speaking { background: #1a1c44; box-shadow: none; border: 1px solid var(--line-strong); }
+      .check-row {
+        display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; cursor: pointer;
+        color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.4;
+      }
+      .check-row input[type="checkbox"] {
+        width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--violet);
+        cursor: pointer;
+      }
+      .check-row small { display: block; color: var(--muted-2); font-weight: 500; font-size: 12.5px; margin-top: 2px; }
+
+      .session-box {
+        background: rgba(124,92,255,0.07); border: 1px solid var(--line);
+        border-radius: 16px; padding: 14px 16px; margin-bottom: 20px;
+      }
+      .session-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .session-status { font-weight: 700; font-size: 14.5px; }
+      .paid-badge {
+        background: var(--grad); color: #fff; border-radius: 999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+      }
+      .session-note { color: var(--warn); font-size: 13px; margin: 8px 0 0; display: none; }
+      .session-note.show { display: block; }
+      .session-link { font-size: 13.5px; font-weight: 700; margin-top: 8px; display: none; }
+      .session-link.show { display: inline-block; }
+      .session-sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+      .real-box {
+        margin-top: 20px; background: #08081d; border: 1px solid var(--line-strong);
+        border-radius: 16px; padding: 16px;
+      }
+      .real-box .field-label { margin-bottom: 4px; }
+      .real-info { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+      .btn-real {
+        width: 100%; background: #1a1c44; color: var(--text); border: 1px solid var(--violet);
+        border-radius: 12px; min-height: 48px; font-size: 15px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      }
+      .btn-real:hover { background: rgba(124,92,255,0.18); }
+      .btn-real:disabled { opacity: 0.55; cursor: wait; }
+      .real-status { color: var(--muted); font-size: 13.5px; margin: 10px 0 0; display: none; }
+      .real-status.show { display: block; }
+      .free-used {
+        display: none; margin-top: 12px; background: rgba(251,191,36,0.08);
+        border: 1px solid rgba(251,191,36,0.35); border-radius: 12px; padding: 12px 14px;
+      }
+      .free-used.show { display: block; }
+      .free-used p { margin: 0 0 10px; font-size: 14px; color: var(--text); }
+      .free-used .fu-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .free-used a.btn-ghost { text-decoration: none; }
+
       .btn-generate {
         margin-top: 24px; width: 100%;
         background: var(--grad); color: #fff; border: none; border-radius: 14px;
@@ -154,7 +219,6 @@
       .btn-generate:disabled { opacity: 0.55; cursor: wait; box-shadow: none; }
       .free-note { margin: 12px 0 0; text-align: center; color: var(--muted-2); font-size: 13px; }
 
-      /* progress */
       .progress-box { display: none; margin-top: 18px; background: #08081d; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
       .progress-box.show { display: block; }
       .progress-box .p-status { font-weight: 700; font-size: 14.5px; margin: 0 0 4px; display: flex; align-items: center; gap: 9px; }
@@ -173,7 +237,6 @@
       .thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
       .thumbs figcaption { position: absolute; left: 6px; bottom: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
 
-      /* stage / player */
       .stage-col { display: flex; flex-direction: column; min-width: 0; }
       .stage {
         position: relative; border-radius: var(--radius); overflow: hidden;
@@ -184,9 +247,15 @@
       .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
       .stage video.player { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
       .stage video.player[hidden], .stage canvas[hidden] { display: none; }
-      .stage .empty { text-align: center; padding: 30px; color: var(--muted-2); max-width: 360px; position: relative; z-index: 2; }
+      .stage .empty { text-align: center; padding: 30px; color: var(--muted-2); max-width: 380px; position: relative; z-index: 2; }
       .stage .empty svg { opacity: 0.5; margin-bottom: 10px; }
       .stage .empty p { margin: 0; font-size: 15px; }
+      .mode-badge {
+        position: absolute; top: 12px; right: 12px; z-index: 3; display: none;
+        background: rgba(3,3,12,0.78); border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 5px 11px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--violet-soft);
+      }
+      .mode-badge.show { display: inline-flex; }
       .rec-badge {
         position: absolute; top: 12px; left: 12px; z-index: 3;
         display: none; align-items: center; gap: 7px;
@@ -216,10 +285,9 @@
       .error-box .status { color: var(--err); font-weight: 700; font-size: 15px; margin: 0 0 6px; }
       .error-box p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
 
-      /* ---------- sections ---------- */
       section.block { padding: 54px 0 6px; }
       section.block h2 { font-size: clamp(24px, 4vw, 32px); margin: 0 0 8px; font-weight: 700; }
-      section.block .sub { color: var(--muted); margin: 0 0 24px; max-width: 660px; }
+      section.block .sub { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
 
       .note-card {
         background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
@@ -280,14 +348,23 @@
     <main class="wrap" id="topo">
       <div class="hero">
         <p class="over" data-i18n="heroOver">O FUTURO DA CRIAÇÃO</p>
-        <h1 data-i18n-html="heroTitle">Suas ideias em <span class="grad">movimento.</span></h1>
-        <p class="lead" data-i18n="heroLead">Descreva uma cena e a Lumora cria um vídeo de verdade: 3 imagens geradas por IA, animadas com zoom suave e gravadas aqui mesmo, no seu navegador. Grátis, sem cadastro.</p>
+        <h1 data-i18n-html="heroTitle">Suas ideias em <span class="grad">movimento, com voz.</span></h1>
+        <p class="lead" data-i18n="heroLead">Descreva uma cena e a Lumora desenha 3 cenas com IA e monta um vídeo animado com zoom, transições e luzes se movendo — e ainda lê a narração em voz alta. Grátis, sem cadastro. Como o serviço gratuito libera cerca de 1 imagem a cada 45 segundos, um vídeo leva alguns minutinhos.</p>
       </div>
 
-      <!-- ============ CRIADOR ============ -->
       <section class="studio" id="criador" aria-label="Criador de vídeos">
         <div class="controls">
-          <label class="field-label" for="prompt"><span data-i18n="promptLabel">Descreva o vídeo</span> <span class="hint" data-i18n="promptHint">— a cena que você quer ver</span></label>
+          <div class="session-box" id="sessionBox">
+            <div class="session-row">
+              <span class="session-status" id="sessionStatus" data-i18n="sessionChecking">Verificando sua conta…</span>
+              <span class="paid-badge" id="paidBadge" hidden data-i18n="paidBadge">Pago</span>
+            </div>
+            <p class="session-sub" id="sessionSub"></p>
+            <p class="session-note" id="sessionNote" data-i18n="sessionUnconfirmed">Não foi possível confirmar sua conta agora — mantendo o último estado desta sessão.</p>
+            <a class="session-link" id="sessionLink" href="plans.html" data-i18n="sessionLoginLink">Entrar ou criar conta na página de planos</a>
+          </div>
+
+          <label class="field-label" for="prompt"><span data-i18n="promptLabel">Descreva o vídeo</span> <span class="hint" data-i18n="promptHint">— a cena que você quer ver se mexendo</span></label>
           <textarea id="prompt" maxlength="600" placeholder="Ex.: um castelo de cristal roxo flutuando sobre as nuvens ao pôr do sol, céu roxo e rosa, bem detalhado…"></textarea>
           <div class="prompt-row">
             <span class="char-count"><span id="charCount">0</span>/600</span>
@@ -300,6 +377,22 @@
           <div class="group">
             <label class="field-label" for="titleText"><span data-i18n="titleLabel">Título no vídeo</span> <span class="hint" data-i18n="titleHint">— aparece escrito na abertura</span></label>
             <input type="text" id="titleText" maxlength="60" placeholder="Ex.: Castelo nas nuvens" />
+          </div>
+
+          <div class="narration-box">
+            <label class="field-label" for="narrationText"><span data-i18n="narrationLabel">Narração</span> <span class="hint" data-i18n="narrationHint">— o texto que a voz vai ler</span></label>
+            <textarea id="narrationText" maxlength="600" placeholder="O texto da narração aparece aqui, a partir do seu prompt. Você pode editar do seu jeito."></textarea>
+            <div class="narration-actions">
+              <button type="button" class="btn-listen" id="listenBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                <span id="listenLabel">Ouvir narração</span>
+              </button>
+              <span class="char-count"><span id="narrCount">0</span>/600</span>
+            </div>
+            <label class="check-row" for="narrWithVideo">
+              <input type="checkbox" id="narrWithVideo" checked />
+              <span><span data-i18n="narrWithVideo">Tocar a narração junto com o vídeo</span><small data-i18n="narrWithVideoHint">A voz começa assim que o vídeo começa a tocar.</small></span>
+            </label>
           </div>
 
           <div class="group">
@@ -318,14 +411,42 @@
               <button type="button" class="chip" data-secs="9" aria-pressed="true">9s</button>
               <button type="button" class="chip" data-secs="12" aria-pressed="false">12s</button>
             </div>
-            <p class="field-note" data-i18n="durationNote">3 cenas dividem a duração escolhida. Tamanho do vídeo: 1280 × 720 (HD).</p>
+            <p class="field-note" data-i18n="durationNote">3 cenas dividem a duração escolhida (1280 × 720).</p>
+          </div>
+
+          <div class="real-box" id="realBox">
+            <span class="field-label" data-i18n="realLabel">Vídeo real com IA</span>
+            <p class="real-info" id="realInfo" data-i18n="realInfoFree">Grátis: 1 vídeo real de 1 segundo por dia. No plano pago: vídeos reais de até 5 segundos, até 10 por dia.</p>
+            <div class="group" style="margin-top: 10px;">
+              <span class="field-label" id="realDurationLabel" data-i18n="realDurationLabel">Duração do vídeo real</span>
+              <div class="chips" role="group" aria-labelledby="realDurationLabel" id="realDurationChips">
+                <button type="button" class="chip" data-rsecs="1" aria-pressed="true">1s</button>
+                <button type="button" class="chip" data-rsecs="2" aria-pressed="false">2s</button>
+                <button type="button" class="chip" data-rsecs="3" aria-pressed="false">3s</button>
+                <button type="button" class="chip" data-rsecs="4" aria-pressed="false">4s</button>
+                <button type="button" class="chip" data-rsecs="5" aria-pressed="false">5s</button>
+              </div>
+              <p class="field-note" id="realDurationNote" data-i18n="realDurationFreeNote">No grátis, o vídeo real é de 1 segundo. Durações maiores são do plano pago.</p>
+            </div>
+            <button type="button" class="btn-real" id="realGenerateBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              <span id="realGenerateLabel" data-i18n="realGenerate">Gerar vídeo real</span>
+            </button>
+            <p class="real-status" id="realStatus" role="status"></p>
+            <div class="free-used" id="freeUsedBox">
+              <p data-i18n="freeUsedText">O vídeo real grátis de hoje já foi usado. Você ainda pode criar o vídeo animado grátis, ou assinar o plano pago para vídeos reais de até 5 segundos.</p>
+              <div class="fu-actions">
+                <button type="button" class="btn-ghost" id="useAnimatedBtn" data-i18n="useAnimated">Usar o vídeo animado</button>
+                <a class="btn-ghost" href="plans.html" data-i18n="seePlans">Ver plano pago / entrar</a>
+              </div>
+            </div>
           </div>
 
           <button type="button" class="btn-generate" id="generateBtn">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
             <span id="generateLabel">Gerar vídeo</span>
           </button>
-          <p class="free-note" data-i18n="freeNote">Grátis, sem cadastro · As 3 imagens levam tempo no plano gratuito — veja o aviso abaixo.</p>
+          <p class="free-note" data-i18n="freeNote">Grátis, sem cadastro · A IA desenha 3 cenas e o navegador monta o vídeo animado. Leva alguns minutinhos por causa do limite gratuito das imagens.</p>
 
           <div class="progress-box" id="progressBox" role="status">
             <p class="p-status"><span class="spinner" id="progressSpinner" aria-hidden="true"></span><span id="progressStatus">Preparando…</span></p>
@@ -343,14 +464,19 @@
             </div>
             <canvas id="stageCanvas" width="1280" height="720" hidden></canvas>
             <span class="rec-badge" id="recBadge"><span class="dot"></span><span data-i18n="recording">GRAVANDO</span></span>
+            <span class="mode-badge" id="modeBadge"></span>
             <video class="player" id="stageVideo" controls playsinline hidden></video>
           </div>
 
           <div class="result-actions" id="resultActions">
             <a class="btn-action primary disabled" id="downloadBtn" href="#" download="lumora-video.webm" aria-disabled="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              <span data-i18n="download">Baixar vídeo (.webm)</span>
+              <span id="downloadLabel">Baixar vídeo</span>
             </a>
+            <button type="button" class="btn-action" id="playNarrBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              <span data-i18n="listenShort">Ouvir narração</span>
+            </button>
             <button type="button" class="btn-action" id="againBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
               <span data-i18n="again">Gerar outro</span>
@@ -370,73 +496,78 @@
         </div>
       </section>
 
-      <!-- ============ AVISO / COMO FUNCIONA ============ -->
       <section class="block" id="como-funciona">
         <h2 data-i18n="howTitle">Como o vídeo é feito</h2>
-        <p class="sub" data-i18n="howSub">Não existe hoje uma API gratuita e confiável que gere vídeo com IA direto. Então a Lumora monta o vídeo de um jeito esperto — e de verdade:</p>
+        <p class="sub" data-i18n="howSub">Tudo acontece de graça, sem cadastro — a IA desenha as cenas e o seu próprio navegador monta o vídeo:</p>
 
         <div class="note-card">
           <div class="ic">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           </div>
           <div>
-            <h3 data-i18n="noteTitle">Feito de imagens de IA, animadas no seu navegador</h3>
-            <p data-i18n="noteText">O vídeo é montado a partir de 3 imagens geradas por IA a partir do seu prompt, animadas com zoom e movimento suaves (efeito Ken Burns) e gravadas no seu próprio navegador — tudo grátis e sem cadastro. As imagens vêm do serviço gratuito Pollinations (modelo Flux), que libera cerca de 1 imagem a cada 45 segundos no plano gratuito: por isso um vídeo pode levar de 2 a 4 minutos para ficar pronto. É só deixar a página aberta e aguardar.</p>
+            <h3 data-i18n="noteTitle">Por que o vídeo leva alguns minutinhos?</h3>
+            <p data-i18n="noteText">As cenas são desenhadas pelo serviço gratuito de imagens do Pollinations, que libera cerca de 1 imagem a cada 45 segundos por conexão. A página respeita esse ritmo: ela espera o tempo que o serviço pede entre uma cena e outra, com a contagem aparecendo na tela — é só deixar a página aberta. Depois das 3 cenas prontas, o navegador anima cada uma com zoom e movimento suaves, transições e partículas de luz se movendo, e grava tudo em vídeo para baixar. A narração usa a voz gratuita do seu próprio navegador, sem cadastro e sem chave.</p>
           </div>
         </div>
 
         <div class="steps">
           <div class="step">
             <div class="num">1</div>
-            <h3 data-i18n="step1Title">A IA desenha 3 cenas</h3>
-            <p data-i18n-html="step1Text">Seu prompt vai para o serviço gratuito <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a>, no modelo Flux, e vira 3 imagens em HD (1280 × 720) da mesma cena, com ângulos diferentes.</p>
+            <h3 data-i18n="step1Title">A IA desenha as cenas</h3>
+            <p data-i18n="step1Text">Seu prompt vira 3 cenas desenhadas pela IA gratuita do Pollinations. Como o plano gratuito libera cerca de 1 imagem a cada 45 segundos, a página espera esse tempo entre uma cena e outra — a contagem aparece na tela.</p>
           </div>
           <div class="step">
             <div class="num">2</div>
-            <h3 data-i18n="step2Title">O navegador anima</h3>
-            <p data-i18n="step2Text">Cada imagem ganha um zoom e um movimento lentos (efeito Ken Burns), com transições suaves entre as cenas e o seu título escrito na abertura.</p>
+            <h3 data-i18n="step2Title">O navegador anima e grava</h3>
+            <p data-i18n="step2Text">Com as 3 cenas prontas, o navegador anima cada uma com zoom/pan suaves, crossfade entre elas e partículas de luz flutuando — movimento de verdade, não foto parada — e grava o vídeo para baixar.</p>
           </div>
           <div class="step">
             <div class="num">3</div>
-            <h3 data-i18n="step3Title">Grava e você baixa</h3>
-            <p data-i18n="step3Text">A animação é gravada em tempo real e vira um arquivo de vídeo .webm de verdade, pronto para baixar, assistir e compartilhar onde quiser.</p>
+            <h3 data-i18n="step3Title">Voz que conta a cena</h3>
+            <p data-i18n="step3Text">Edite o texto da narração, toque em “Ouvir narração” para escutar, ou deixe marcado para a voz começar junto com o vídeo. A leitura usa a voz do navegador, na língua escolhida (PT ou EN).</p>
           </div>
         </div>
       </section>
 
-      <!-- ============ IDEIAS ============ -->
       <section class="block" id="ideias">
         <h2 data-i18n="ideasTitle">Ideias para testar</h2>
-        <p class="sub" data-i18n="ideasSub">Toque numa ideia para preencher o prompt — depois é só gerar.</p>
+        <p class="sub" data-i18n="ideasSub">Toque numa ideia para preencher o prompt e a narração — depois é só gerar.</p>
         <div class="ideas" id="ideasRow"></div>
       </section>
     </main>
 
     <footer class="site">
-      <div class="wrap" data-i18n-html="footer">LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.<br />Vídeos montados no navegador a partir de imagens geradas com o serviço gratuito <a href="https://pollinations.ai" target="_blank" rel="noopener">pollinations.ai</a></div>
+      <div class="wrap" data-i18n-html="footer">LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.<br />Cenas desenhadas com o serviço gratuito <a href="https://pollinations.ai" target="_blank" rel="noopener">pollinations.ai</a> e vídeo animado montado no seu navegador</div>
     </footer>
 
     <script>
       (function () {
         "use strict";
 
-        /* ================= i18n ================= */
         var I18N = {
           pt: {
             title: "Lumora AI Video — Criador de vídeos grátis",
-            metaDesc: "Descreva uma cena e a Lumora AI cria um vídeo de verdade no seu navegador. Grátis, sem cadastro.",
+            metaDesc: "Descreva uma cena e a Lumora AI cria um vídeo animado com movimento e narração por voz. Grátis, sem cadastro.",
             studioAria: "Criador de vídeos",
             back: "Voltar",
             heroOver: "O FUTURO DA CRIAÇÃO",
-            heroTitle: "Suas ideias em <span class=\"grad\">movimento.</span>",
-            heroLead: "Descreva uma cena e a Lumora cria um vídeo de verdade: 3 imagens geradas por IA, animadas com zoom suave e gravadas aqui mesmo, no seu navegador. Grátis, sem cadastro.",
+            heroTitle: "Suas ideias em <span class=\"grad\">movimento, com voz.</span>",
+            heroLead: "Descreva uma cena e a Lumora desenha 3 cenas com IA e monta um vídeo animado com zoom, transições e luzes se movendo — e ainda lê a narração em voz alta. Grátis, sem cadastro. Como o serviço gratuito libera cerca de 1 imagem a cada 45 segundos, um vídeo leva alguns minutinhos.",
             promptLabel: "Descreva o vídeo",
-            promptHint: "— a cena que você quer ver",
+            promptHint: "— a cena que você quer ver se mexendo",
             promptPlaceholder: "Ex.: um castelo de cristal roxo flutuando sobre as nuvens ao pôr do sol, céu roxo e rosa, bem detalhado…",
             surprise: "Surpreenda-me",
             titleLabel: "Título no vídeo",
             titleHint: "— aparece escrito na abertura",
             titlePlaceholder: "Ex.: Castelo nas nuvens",
+            narrationLabel: "Narração",
+            narrationHint: "— o texto que a voz vai ler",
+            narrationPlaceholder: "O texto da narração aparece aqui, a partir do seu prompt. Você pode editar do seu jeito.",
+            listen: "Ouvir narração",
+            stopListen: "Parar a voz",
+            listenShort: "Ouvir narração",
+            narrWithVideo: "Tocar a narração junto com o vídeo",
+            narrWithVideoHint: "A voz começa assim que o vídeo começa a tocar.",
             styleLabel: "Estilo",
             style0: "Cinematográfico",
             style0Sub: "luz de cinema, zoom lento",
@@ -445,48 +576,83 @@
             style2: "Minimalista",
             style2Sub: "limpo, suave, quase parado",
             durationLabel: "Duração",
-            durationNote: "3 cenas dividem a duração escolhida. Tamanho do vídeo: 1280 × 720 (HD).",
+            durationNote: "3 cenas dividem a duração escolhida (1280 × 720).",
             generate: "Gerar vídeo",
             generating: "Gerando…",
-            freeNote: "Grátis, sem cadastro · As 3 imagens levam tempo no plano gratuito — veja o aviso abaixo.",
+            freeNote: "Grátis, sem cadastro · A IA desenha 3 cenas e o navegador monta o vídeo animado. Leva alguns minutinhos por causa do limite gratuito das imagens.",
             stageEmpty: "Seu vídeo vai aparecer aqui.<br />Descreva a cena e toque em <strong>Gerar vídeo</strong>.",
             recording: "GRAVANDO",
-            download: "Baixar vídeo (.webm)",
+            downloadWebm: "Baixar vídeo (.webm)",
             again: "Gerar outro",
             errorTitle: "Não foi dessa vez",
             errorDefault: "Algo deu errado. Tente novamente em alguns segundos.",
             retry: "Tentar de novo",
             howTitle: "Como o vídeo é feito",
-            howSub: "Não existe hoje uma API gratuita e confiável que gere vídeo com IA direto. Então a Lumora monta o vídeo de um jeito esperto — e de verdade:",
-            noteTitle: "Feito de imagens de IA, animadas no seu navegador",
-            noteText: "O vídeo é montado a partir de 3 imagens geradas por IA a partir do seu prompt, animadas com zoom e movimento suaves (efeito Ken Burns) e gravadas no seu próprio navegador — tudo grátis e sem cadastro. As imagens vêm do serviço gratuito Pollinations (modelo Flux), que libera cerca de 1 imagem a cada 45 segundos no plano gratuito: por isso um vídeo pode levar de 2 a 4 minutos para ficar pronto. É só deixar a página aberta e aguardar.",
-            step1Title: "A IA desenha 3 cenas",
-            step1Text: "Seu prompt vai para o serviço gratuito <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">Pollinations</a>, no modelo Flux, e vira 3 imagens em HD (1280 × 720) da mesma cena, com ângulos diferentes.",
-            step2Title: "O navegador anima",
-            step2Text: "Cada imagem ganha um zoom e um movimento lentos (efeito Ken Burns), com transições suaves entre as cenas e o seu título escrito na abertura.",
-            step3Title: "Grava e você baixa",
-            step3Text: "A animação é gravada em tempo real e vira um arquivo de vídeo .webm de verdade, pronto para baixar, assistir e compartilhar onde quiser.",
+            howSub: "Tudo acontece de graça, sem cadastro — a IA desenha as cenas e o seu próprio navegador monta o vídeo:",
+            noteTitle: "Por que o vídeo leva alguns minutinhos?",
+            noteText: "As cenas são desenhadas pelo serviço gratuito de imagens do Pollinations, que libera cerca de 1 imagem a cada 45 segundos por conexão. A página respeita esse ritmo: ela espera o tempo que o serviço pede entre uma cena e outra, com a contagem aparecendo na tela — é só deixar a página aberta. Depois das 3 cenas prontas, o navegador anima cada uma com zoom e movimento suaves, transições e partículas de luz se movendo, e grava tudo em vídeo para baixar. A narração usa a voz gratuita do seu próprio navegador, sem cadastro e sem chave.",
+            step1Title: "A IA desenha as cenas",
+            step1Text: "Seu prompt vira 3 cenas desenhadas pela IA gratuita do Pollinations. Como o plano gratuito libera cerca de 1 imagem a cada 45 segundos, a página espera esse tempo entre uma cena e outra — a contagem aparece na tela.",
+            step2Title: "O navegador anima e grava",
+            step2Text: "Com as 3 cenas prontas, o navegador anima cada uma com zoom/pan suaves, crossfade entre elas e partículas de luz flutuando — movimento de verdade, não foto parada — e grava o vídeo para baixar.",
+            step3Title: "Voz que conta a cena",
+            step3Text: "Edite o texto da narração, toque em “Ouvir narração” para escutar, ou deixe marcado para a voz começar junto com o vídeo. A leitura usa a voz do navegador, na língua escolhida (PT ou EN).",
             ideasTitle: "Ideias para testar",
-            ideasSub: "Toque numa ideia para preencher o prompt — depois é só gerar.",
-            footer: "LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.<br />Vídeos montados no navegador a partir de imagens geradas com o serviço gratuito <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">pollinations.ai</a>",
+            ideasSub: "Toque numa ideia para preencher o prompt e a narração — depois é só gerar.",
+            footer: "LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.<br />Cenas desenhadas com o serviço gratuito <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">pollinations.ai</a> e vídeo animado montado no seu navegador",
             scene: "Cena",
+            badgeAnim: "VÍDEO ANIMADO",
+            badgeReal: "VÍDEO REAL",
+            sessionChecking: "Verificando sua conta…",
+            sessionGuest: "Você não entrou na conta",
+            sessionGuestSub: "Você tem 1 vídeo real grátis de 1 segundo por dia, e o vídeo animado é ilimitado.",
+            sessionFree: "Conta grátis",
+            sessionFreeSub: "Você tem 1 vídeo real grátis de 1 segundo por dia. O plano pago libera vídeos reais de até 5 segundos, até 10 por dia.",
+            sessionPaid: "Conta ativa",
+            sessionPaidSub: "Plano pago ativo: vídeos reais de até 5 segundos, até 10 por dia.",
+            sessionUnconfirmed: "Não foi possível confirmar sua conta agora — mantendo o último estado desta sessão.",
+            sessionLoginLink: "Entrar ou criar conta na página de planos",
+            paidBadge: "Pago",
+            realLabel: "Vídeo real com IA",
+            realInfoFree: "Grátis: 1 vídeo real de 1 segundo por dia. No plano pago: vídeos reais de até 5 segundos, até 10 por dia.",
+            realInfoPaid: "Plano pago: vídeo real de até 5 segundos, até 10 por dia.",
+            realDurationLabel: "Duração do vídeo real",
+            realDurationFreeNote: "No grátis, o vídeo real é de 1 segundo. Durações maiores são do plano pago.",
+            realDurationPaidNote: "Escolha de 1 a 5 segundos.",
+            realGenerate: "Gerar vídeo real",
+            realGenerating: "Gerando vídeo real…",
+            realStatusSending: "Enviando o pedido para a Lumora…",
+            realStatusWaiting: "A IA está gerando seu vídeo real — isso pode levar alguns minutos. Pode deixar a página aberta.",
+            realStatusDone: "Vídeo real pronto! Assista no player e toque em “Baixar vídeo” para salvar.",
+            realErr: "Não foi possível gerar o vídeo real agora. Tente de novo em alguns minutos.",
+            realLimitPaid: "Você já usou os 10 vídeos reais de hoje. O vídeo animado continua disponível.",
+            freeUsedText: "O vídeo real grátis de hoje já foi usado. Você ainda pode criar o vídeo animado grátis, ou assinar o plano pago para vídeos reais de até 5 segundos.",
+            useAnimated: "Usar o vídeo animado",
+            seePlans: "Ver plano pago / entrar",
+            downloadVideo: "Baixar vídeo",
+            resultInfoReal: "Vídeo real · {d}s",
             statusPrep: "Preparando…",
             statusImg: "Gerando a cena {n} de 3…",
-            statusImgSub: "A IA está desenhando a partir do seu prompt, no modelo Flux.",
+            statusImgSub: "A IA está desenhando a partir do seu prompt.",
+            statusPause: "Pausa do plano gratuito…",
+            statusPauseSub: "O serviço libera ~1 imagem a cada 45s. A próxima cena sai em {s}s — pode deixar a página aberta.",
             statusWait: "Serviço gratuito ocupado…",
-            statusWaitSub: "Limite de ~1 imagem a cada 45s. Tentando de novo em {s}s — pode deixar a página aberta.",
+            statusWaitSub: "O serviço pediu uma pausa. Tentando de novo em {s}s — pode deixar a página aberta.",
             statusAnim: "Animando e gravando o vídeo…",
-            statusAnimSub: "Zoom suave nas 3 cenas, em tempo real ({s}s). Não feche a página.",
-            statusDone: "Vídeo pronto! 🎬",
+            statusAnimSub: "Zoom suave, transições e partículas de luz nas 3 cenas ({s}s). Não feche a página.",
+            statusDone: "Vídeo animado pronto! 🎬",
             statusDoneSub: "Assista no player ao lado e toque em “Baixar vídeo” para salvar.",
             announceNeedPrompt: "Escreva um prompt primeiro.",
+            announceNeedNarr: "Escreva um texto de narração primeiro.",
             announceGenerating: "Gerando o vídeo.",
             announceReady: "Vídeo pronto.",
             announceFail: "A geração falhou. ",
+            announceSpeaking: "Lendo a narração em voz alta.",
             errNoRecorder: "Este navegador não suporta gravação de vídeo (MediaRecorder). Tente no Chrome ou no Edge atualizados.",
-            errImg: "O serviço gratuito de imagens não respondeu depois de algumas tentativas. Ele libera cerca de 1 imagem a cada 45 segundos — espere um minuto e tente de novo.",
+            errImg: "O serviço gratuito de imagens não respondeu depois de várias tentativas. Ele libera cerca de 1 imagem a cada 45 segundos por conexão — espere um minuto e tente de novo.",
             errTimeout: "Uma das imagens demorou demais. O serviço gratuito às vezes fica lento — tente de novo em alguns segundos.",
-            resultInfo: "Vídeo .webm · 1280 × 720 · {d}s · {size}",
+            errNoSpeech: "Este navegador não tem leitura em voz alta (síntese de voz). Tente no Chrome ou no Edge atualizados.",
+            resultInfo: "Vídeo animado .webm · 1280 × 720 · {d}s · {size}",
             ideas: [
               "Um castelo de cristal roxo flutuando sobre as nuvens ao pôr do sol, céu roxo e rosa, bem detalhado",
               "Cidade futurista à noite, na chuva, com letreiros de neon rosa e azul refletidos no asfalto molhado",
@@ -502,23 +668,39 @@
               "Paraíso tropical",
               "Rumo a Marte",
               "Floresta mágica"
+            ],
+            narrations: [
+              "Era uma vez um castelo de cristal roxo, flutuando sobre as nuvens ao pôr do sol, sob um céu roxo e rosa.",
+              "Na cidade do futuro, a chuva cai sobre o asfalto molhado enquanto os letreiros de neon rosa e azul brilham na noite.",
+              "Um dragão verde sobrevoa as montanhas nevadas, sob as luzes dançantes da aurora boreal.",
+              "Ao entardecer, a praia tropical descansa sob o céu dourado, com o mar turquesa e as palmeiras balançando.",
+              "Uma astronauta caminha sozinha por Marte, entre a poeira laranja e um céu cheio de estrelas.",
+              "Na floresta mágica, vaga-lumes azuis iluminam o caminho até uma cachoeira brilhante."
             ]
           },
           en: {
             title: "Lumora AI Video — Free video maker",
-            metaDesc: "Describe a scene and Lumora AI creates a real video right in your browser. Free, no sign-up.",
+            metaDesc: "Describe a scene and Lumora AI creates an animated video with motion and voice narration. Free, no sign-up.",
             studioAria: "Video maker",
             back: "Back",
             heroOver: "THE FUTURE OF CREATION",
-            heroTitle: "Your ideas in <span class=\"grad\">motion.</span>",
-            heroLead: "Describe a scene and Lumora creates a real video: 3 AI-generated images, animated with a smooth zoom and recorded right here, in your browser. Free, no sign-up.",
+            heroTitle: "Your ideas in <span class=\"grad\">motion, with a voice.</span>",
+            heroLead: "Describe a scene and Lumora draws 3 scenes with AI and builds an animated video with zoom, transitions and drifting lights — and reads the narration aloud. Free, no sign-up. Because the free service allows about 1 image every 45 seconds, a video takes a few minutes.",
             promptLabel: "Describe the video",
-            promptHint: "— the scene you want to see",
+            promptHint: "— the scene you want to see moving",
             promptPlaceholder: "E.g.: a purple crystal castle floating above the clouds at sunset, purple and pink sky, highly detailed…",
             surprise: "Surprise me",
             titleLabel: "Title on the video",
             titleHint: "— written on the opening scene",
             titlePlaceholder: "E.g.: Castle in the clouds",
+            narrationLabel: "Narration",
+            narrationHint: "— the text the voice will read",
+            narrationPlaceholder: "The narration text appears here, from your prompt. You can edit it your way.",
+            listen: "Listen to narration",
+            stopListen: "Stop the voice",
+            listenShort: "Listen to narration",
+            narrWithVideo: "Play narration with the video",
+            narrWithVideoHint: "The voice starts as soon as the video starts playing.",
             styleLabel: "Style",
             style0: "Cinematic",
             style0Sub: "film lighting, slow zoom",
@@ -527,48 +709,83 @@
             style2: "Minimal",
             style2Sub: "clean, soft, almost still",
             durationLabel: "Duration",
-            durationNote: "3 scenes share the chosen duration. Video size: 1280 × 720 (HD).",
+            durationNote: "3 scenes share the chosen duration (1280 × 720).",
             generate: "Generate video",
             generating: "Generating…",
-            freeNote: "Free, no sign-up · The 3 images take a while on the free plan — see the note below.",
+            freeNote: "Free, no sign-up · The AI draws 3 scenes and the browser builds the animated video. It takes a few minutes because of the free image limit.",
             stageEmpty: "Your video will appear here.<br />Describe the scene and tap <strong>Generate video</strong>.",
             recording: "RECORDING",
-            download: "Download video (.webm)",
+            downloadWebm: "Download video (.webm)",
             again: "Make another",
             errorTitle: "Not this time",
             errorDefault: "Something went wrong. Try again in a few seconds.",
             retry: "Try again",
             howTitle: "How the video is made",
-            howSub: "There is currently no reliable free API that generates AI video directly. So Lumora builds the video in a smart way — a real one:",
-            noteTitle: "Made from AI images, animated in your browser",
-            noteText: "The video is assembled from 3 AI-generated images based on your prompt, animated with smooth zoom and motion (Ken Burns effect) and recorded in your own browser — all free, with no sign-up. The images come from the free Pollinations service (Flux model), which allows about 1 image every 45 seconds on the free plan: that's why a video can take 2 to 4 minutes to be ready. Just keep the page open and wait.",
-            step1Title: "The AI draws 3 scenes",
-            step1Text: "Your prompt goes to the free <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">Pollinations</a> service, on the Flux model, and becomes 3 HD images (1280 × 720) of the same scene, from different angles.",
-            step2Title: "The browser animates",
-            step2Text: "Each image gets a slow zoom and pan (Ken Burns effect), with smooth transitions between scenes and your title written over the opening.",
-            step3Title: "It records, you download",
-            step3Text: "The animation is recorded in real time and becomes a real .webm video file, ready to download, watch and share anywhere.",
+            howSub: "Everything is free, with no sign-up — the AI draws the scenes and your own browser builds the video:",
+            noteTitle: "Why does the video take a few minutes?",
+            noteText: "The scenes are drawn by Pollinations' free image service, which allows about 1 image every 45 seconds per connection. The page respects that pace: it waits the time the service asks for between one scene and the next, with the countdown shown on screen — just keep the page open. Once the 3 scenes are ready, the browser animates each one with smooth zoom and motion, transitions and drifting light particles, and records it all as a video to download. The narration uses your own browser's free voice — no sign-up, no key.",
+            step1Title: "The AI draws the scenes",
+            step1Text: "Your prompt becomes 3 scenes drawn by Pollinations' free AI. Because the free plan allows about 1 image every 45 seconds, the page waits that long between scenes — the countdown shows on screen.",
+            step2Title: "The browser animates and records",
+            step2Text: "With the 3 scenes ready, the browser animates each one with smooth zoom/pan, crossfades between them and floating light particles — real movement, not a still photo — and records the video to download.",
+            step3Title: "A voice that tells the scene",
+            step3Text: "Edit the narration text, tap “Listen to narration” to hear it, or leave it checked so the voice starts together with the video. Reading uses the browser's voice, in the chosen language (PT or EN).",
             ideasTitle: "Ideas to try",
-            ideasSub: "Tap an idea to fill in the prompt — then just generate.",
-            footer: "LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.<br />Videos assembled in the browser from images generated with the free <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">pollinations.ai</a> service",
+            ideasSub: "Tap an idea to fill in the prompt and the narration — then just generate.",
+            footer: "LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.<br />Scenes drawn with the free <a href=\"https://pollinations.ai\" target=\"_blank\" rel=\"noopener\">pollinations.ai</a> service and the animated video built in your browser",
             scene: "Scene",
+            badgeAnim: "ANIMATED VIDEO",
+            badgeReal: "REAL VIDEO",
+            sessionChecking: "Checking your account…",
+            sessionGuest: "You're not signed in",
+            sessionGuestSub: "You get 1 free real video of 1 second per day, and the animated video is unlimited.",
+            sessionFree: "Free account",
+            sessionFreeSub: "You get 1 free real video of 1 second per day. The paid plan unlocks real videos up to 5 seconds, up to 10 per day.",
+            sessionPaid: "Active account",
+            sessionPaidSub: "Paid plan active: real videos up to 5 seconds, up to 10 per day.",
+            sessionUnconfirmed: "Could not confirm your account right now — keeping the last state from this session.",
+            sessionLoginLink: "Sign in or create an account on the plans page",
+            paidBadge: "Paid",
+            realLabel: "Real AI video",
+            realInfoFree: "Free: 1 real video of 1 second per day. On the paid plan: real videos up to 5 seconds, up to 10 per day.",
+            realInfoPaid: "Paid plan: real video up to 5 seconds, up to 10 per day.",
+            realDurationLabel: "Real video duration",
+            realDurationFreeNote: "On the free plan, the real video is 1 second. Longer durations are part of the paid plan.",
+            realDurationPaidNote: "Choose from 1 to 5 seconds.",
+            realGenerate: "Generate real video",
+            realGenerating: "Generating real video…",
+            realStatusSending: "Sending the request to Lumora…",
+            realStatusWaiting: "The AI is generating your real video — this can take a few minutes. You can keep the page open.",
+            realStatusDone: "Real video ready! Watch it in the player and tap “Download video” to save it.",
+            realErr: "The real video couldn't be generated right now. Try again in a few minutes.",
+            realLimitPaid: "You've already used today's 10 real videos. The animated video is still available.",
+            freeUsedText: "Today's free real video has already been used. You can still create the free animated video, or subscribe to the paid plan for real videos up to 5 seconds.",
+            useAnimated: "Use the animated video",
+            seePlans: "See the paid plan / sign in",
+            downloadVideo: "Download video",
+            resultInfoReal: "Real video · {d}s",
             statusPrep: "Getting ready…",
             statusImg: "Generating scene {n} of 3…",
-            statusImgSub: "The AI is drawing from your prompt, using the Flux model.",
+            statusImgSub: "The AI is drawing from your prompt.",
+            statusPause: "Free-plan pause…",
+            statusPauseSub: "The service allows ~1 image every 45s. The next scene comes in {s}s — you can keep the page open.",
             statusWait: "Free service busy…",
-            statusWaitSub: "Limit of ~1 image every 45s. Retrying in {s}s — you can keep the page open.",
+            statusWaitSub: "The service asked for a pause. Retrying in {s}s — you can keep the page open.",
             statusAnim: "Animating and recording the video…",
-            statusAnimSub: "Smooth zoom across the 3 scenes, in real time ({s}s). Don't close the page.",
-            statusDone: "Video ready! 🎬",
+            statusAnimSub: "Smooth zoom, transitions and light particles across the 3 scenes ({s}s). Don't close the page.",
+            statusDone: "Animated video ready! 🎬",
             statusDoneSub: "Watch it in the player and tap “Download video” to save it.",
             announceNeedPrompt: "Write a prompt first.",
+            announceNeedNarr: "Write a narration text first.",
             announceGenerating: "Generating the video.",
             announceReady: "Video ready.",
             announceFail: "Generation failed. ",
+            announceSpeaking: "Reading the narration aloud.",
             errNoRecorder: "This browser doesn't support video recording (MediaRecorder). Try an up-to-date Chrome or Edge.",
-            errImg: "The free image service didn't respond after a few attempts. It allows about 1 image every 45 seconds — wait a minute and try again.",
+            errImg: "The free image service didn't respond after several attempts. It allows about 1 image every 45 seconds per connection — wait a minute and try again.",
             errTimeout: "One of the images took too long. The free service is sometimes slow — try again in a few seconds.",
-            resultInfo: ".webm video · 1280 × 720 · {d}s · {size}",
+            errNoSpeech: "This browser has no voice reading (speech synthesis). Try an up-to-date Chrome or Edge.",
+            resultInfo: "Animated .webm video · 1280 × 720 · {d}s · {size}",
             ideas: [
               "A purple crystal castle floating above the clouds at sunset, purple and pink sky, highly detailed",
               "A futuristic city at night, in the rain, with pink and blue neon signs reflected on the wet asphalt",
@@ -584,6 +801,14 @@
               "Tropical paradise",
               "Off to Mars",
               "Magical forest"
+            ],
+            narrations: [
+              "Once upon a time, a purple crystal castle floated above the clouds at sunset, under a purple and pink sky.",
+              "In the city of the future, rain falls on the wet asphalt while pink and blue neon signs glow in the night.",
+              "A green dragon flies over the snowy mountains, under the dancing lights of the aurora borealis.",
+              "At dusk, the tropical beach rests under a golden sky, with a turquoise sea and swaying palm trees.",
+              "An astronaut walks alone across Mars, through orange dust and a sky full of stars.",
+              "In the magical forest, blue fireflies light the way to a glowing waterfall."
             ]
           }
         };
@@ -596,7 +821,6 @@
           return s;
         }
 
-        /* Estilos: sufixo de prompt — só qualidade/estética — + intensidade do movimento */
         var STYLES = {
           cinematic: { suffix: ", cinematic film still, dramatic lighting, anamorphic look, rich colors, ultra detailed, sharp focus", move: 0.10, fade: 700 },
           creative:  { suffix: ", vibrant colors, rich details, sharp focus, intricate details, beautiful composition, polished finish, ultra detailed, high quality digital art", move: 0.16, fade: 500 },
@@ -609,7 +833,12 @@
 
         var promptEl = document.getElementById("prompt");
         var titleEl = document.getElementById("titleText");
+        var narrationEl = document.getElementById("narrationText");
+        var narrWithVideoEl = document.getElementById("narrWithVideo");
+        var listenBtn = document.getElementById("listenBtn");
+        var listenLabel = document.getElementById("listenLabel");
         var charCount = document.getElementById("charCount");
+        var narrCount = document.getElementById("narrCount");
         var generateBtn = document.getElementById("generateBtn");
         var generateLabel = document.getElementById("generateLabel");
         var progressBox = document.getElementById("progressBox");
@@ -623,8 +852,10 @@
         var ctx = canvas.getContext("2d");
         var video = document.getElementById("stageVideo");
         var recBadge = document.getElementById("recBadge");
+        var modeBadge = document.getElementById("modeBadge");
         var resultActions = document.getElementById("resultActions");
         var downloadBtn = document.getElementById("downloadBtn");
+        var downloadLabel = document.getElementById("downloadLabel");
         var resultMeta = document.getElementById("resultMeta");
         var resultInfo = document.getElementById("resultInfo");
         var resultPrompt = document.getElementById("resultPrompt");
@@ -632,16 +863,311 @@
         var errorText = document.getElementById("errorText");
         var liveStatus = document.getElementById("liveStatus");
         var ideasRow = document.getElementById("ideasRow");
+        var sessionStatusEl = document.getElementById("sessionStatus");
+        var sessionSubEl = document.getElementById("sessionSub");
+        var sessionNoteEl = document.getElementById("sessionNote");
+        var sessionLinkEl = document.getElementById("sessionLink");
+        var paidBadgeEl = document.getElementById("paidBadge");
+        var realInfoEl = document.getElementById("realInfo");
+        var realDurationNoteEl = document.getElementById("realDurationNote");
+        var realGenerateBtn = document.getElementById("realGenerateBtn");
+        var realGenerateLabel = document.getElementById("realGenerateLabel");
+        var realStatusEl = document.getElementById("realStatus");
+        var freeUsedBox = document.getElementById("freeUsedBox");
 
         var state = {
           style: "cinematic",
           duration: 9,
           busy: false,
           videoUrl: null,
-          lastPrompt: ""
+          lastPrompt: "",
+          narrTouched: false,
+          speaking: false,
+          narrPlayedFor: null,
+          realDuration: 1,
+          realBusy: false
         };
 
+        /* ---------- session (login) + real video via the Lumora API ---------- */
+        var API_URL = "https://script.google.com/macros/s/AKfycbxb6MMoUhQXQaykhTEnQBT5CwIYaKQvEnrscV5ibqLyxi2NgOUZw5DtPOdirYVqhB8s/exec";
+        var session = { checked: false, loggedIn: false, paid: false, unconfirmed: false };
+
+        function todayStr() {
+          var d = new Date();
+          function p(n) { return (n < 10 ? "0" : "") + n; }
+          return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+        }
+        function freeVideoCount() {
+          try { return parseInt(localStorage.getItem("lumora_free_video_" + todayStr()) || "0", 10) || 0; } catch (e) { return 0; }
+        }
+        function bumpFreeVideo() {
+          try { localStorage.setItem("lumora_free_video_" + todayStr(), String(freeVideoCount() + 1)); } catch (e) {}
+        }
+        function paidVideoCount() {
+          try { return parseInt(localStorage.getItem("lumora_paid_video_" + todayStr()) || "0", 10) || 0; } catch (e) { return 0; }
+        }
+        function bumpPaidVideo() {
+          try { localStorage.setItem("lumora_paid_video_" + todayStr(), String(paidVideoCount() + 1)); } catch (e) {}
+        }
+        function lastPaidThisSession() {
+          try { return sessionStorage.getItem("lumora_last_paid") === "1"; } catch (e) { return false; }
+        }
+        function saveLastPaidThisSession(paid) {
+          try { sessionStorage.setItem("lumora_last_paid", paid ? "1" : "0"); } catch (e) {}
+        }
+
+        function applySessionUI() {
+          if (!session.checked) {
+            sessionStatusEl.textContent = t("sessionChecking");
+            paidBadgeEl.hidden = true;
+            sessionNoteEl.classList.remove("show");
+            sessionLinkEl.classList.remove("show");
+            sessionSubEl.textContent = "";
+            return;
+          }
+          paidBadgeEl.hidden = !session.paid;
+          sessionNoteEl.classList.toggle("show", !!session.unconfirmed);
+          if (session.paid) {
+            sessionStatusEl.textContent = t("sessionPaid");
+            sessionSubEl.textContent = t("sessionPaidSub");
+            sessionLinkEl.classList.remove("show");
+            realInfoEl.textContent = t("realInfoPaid");
+            realDurationNoteEl.textContent = t("realDurationPaidNote");
+          } else if (session.loggedIn) {
+            sessionStatusEl.textContent = t("sessionFree");
+            sessionSubEl.textContent = t("sessionFreeSub");
+            sessionLinkEl.classList.add("show");
+            realInfoEl.textContent = t("realInfoFree");
+            realDurationNoteEl.textContent = t("realDurationFreeNote");
+          } else {
+            sessionStatusEl.textContent = t("sessionGuest");
+            sessionSubEl.textContent = t("sessionGuestSub");
+            sessionLinkEl.classList.add("show");
+            realInfoEl.textContent = t("realInfoFree");
+            realDurationNoteEl.textContent = t("realDurationFreeNote");
+          }
+          freeUsedBox.classList.toggle("show", !session.paid && freeVideoCount() >= 1);
+        }
+
+        function fetchWithTimeout(url, options, ms) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+          var opts = options || {};
+          if (ctrl) opts.signal = ctrl.signal;
+          return fetch(url, opts).finally(function () { clearTimeout(timer); });
+        }
+
+        async function checkSession() {
+          var token = null;
+          try { token = localStorage.getItem("lumora_session"); } catch (e) {}
+          if (!token) {
+            session = { checked: true, loggedIn: false, paid: false, unconfirmed: false };
+            applySessionUI();
+            return;
+          }
+          try {
+            var resp = await fetchWithTimeout(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "me", token: token })
+            }, 15000);
+            if (!resp.ok) throw new Error("http " + resp.status);
+            var data = await resp.json();
+            if (data && (data.ok === false || data.error)) throw new Error("api");
+            var paid = !!(data && (data.paid === true || data.is_paid === true || data.plan === "paid" || data.paid_until));
+            session = { checked: true, loggedIn: true, paid: paid, unconfirmed: false };
+            saveLastPaidThisSession(paid);
+          } catch (e) {
+            // API unreachable: keep the last paid state known in this session only.
+            session = { checked: true, loggedIn: true, paid: lastPaidThisSession(), unconfirmed: true };
+          }
+          applySessionUI();
+        }
+
+        function setRealStatus(msg) {
+          realStatusEl.textContent = msg || "";
+          realStatusEl.classList.toggle("show", !!msg);
+        }
+
+        function showRealResult(videoUrl, durSecs) {
+          if (state.videoUrl && state.videoUrl.indexOf("blob:") === 0) { URL.revokeObjectURL(state.videoUrl); }
+          state.videoUrl = videoUrl;
+          state.narrPlayedFor = null;
+          canvas.hidden = true;
+          stageEmpty.hidden = true;
+          video.src = videoUrl;
+          video.hidden = false;
+          modeBadge.textContent = t("badgeReal");
+          modeBadge.classList.add("show");
+          downloadBtn.href = videoUrl;
+          downloadBtn.setAttribute("download", "lumora-video.mp4");
+          downloadLabel.textContent = t("downloadVideo");
+          downloadBtn.classList.remove("disabled");
+          downloadBtn.setAttribute("aria-disabled", "false");
+          resultActions.classList.add("show");
+          resultInfo.textContent = fmt("resultInfoReal", { d: durSecs });
+          resultPrompt.textContent = "“" + state.lastPrompt + "”";
+          resultMeta.classList.add("show");
+          setRealStatus(t("realStatusDone"));
+          announce(t("announceReady"));
+          try { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+        }
+
+        async function generateReal() {
+          if (state.realBusy || state.busy) return;
+          var promptText = promptEl.value.trim();
+          if (!promptText) {
+            promptEl.focus();
+            announce(t("announceNeedPrompt"));
+            showError(t("announceNeedPrompt"));
+            return;
+          }
+          hideError();
+          var isPaid = !!session.paid;
+          if (!isPaid && freeVideoCount() >= 1) {
+            freeUsedBox.classList.add("show");
+            freeUsedBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          if (isPaid && paidVideoCount() >= 10) {
+            showError(t("realLimitPaid"));
+            return;
+          }
+          var dur = isPaid ? Math.max(1, Math.min(5, state.realDuration || 1)) : 1;
+          state.lastPrompt = promptText;
+          state.realBusy = true;
+          realGenerateBtn.disabled = true;
+          realGenerateLabel.textContent = t("realGenerating");
+          setRealStatus(t("realStatusSending"));
+          try {
+            var token = null;
+            try { token = localStorage.getItem("lumora_session"); } catch (e) {}
+            var payload = { action: "video", prompt: promptText, duration: dur };
+            if (token) payload.token = token;
+            var resp = await fetchWithTimeout(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            }, 60000);
+            if (!resp.ok) throw new Error("http " + resp.status);
+            var data = await resp.json();
+            if (data && (data.ok === false || data.error) && !data.video_url) throw new Error("api");
+            var videoUrl = data && (data.video_url || data.videoUrl || data.url);
+            var eventId = data && (data.event_id || data.eventId || data.id);
+            var sessionHash = data && (data.session_hash || data.sessionHash || data.hash);
+            if (!videoUrl && eventId) {
+              setRealStatus(t("realStatusWaiting"));
+              var deadline = Date.now() + 240000;
+              while (!videoUrl && Date.now() < deadline) {
+                await wait(5000);
+                var q = API_URL + "?action=video&session_hash=" + encodeURIComponent(sessionHash || "") + "&event_id=" + encodeURIComponent(eventId);
+                var presp = await fetchWithTimeout(q, {}, 20000);
+                if (!presp.ok) continue;
+                var pdata = await presp.json();
+                if (pdata && (pdata.video_url || pdata.videoUrl || pdata.url)) videoUrl = pdata.video_url || pdata.videoUrl || pdata.url;
+                else if (pdata && (pdata.status === "error" || pdata.status === "failed" || pdata.error)) throw new Error("api");
+              }
+            }
+            if (!videoUrl) throw new Error("no video");
+            if (isPaid) bumpPaidVideo(); else bumpFreeVideo();
+            showRealResult(videoUrl, dur);
+            applySessionUI();
+          } catch (e) {
+            setRealStatus("");
+            showError(t("realErr"));
+          } finally {
+            state.realBusy = false;
+            realGenerateBtn.disabled = false;
+            realGenerateLabel.textContent = t("realGenerate");
+          }
+        }
+
+        /* ---------- narration / speech ---------- */
+        function speechLang() { return lang === "pt" ? "pt-BR" : "en-US"; }
+        function pickVoice() {
+          if (!("speechSynthesis" in window)) return null;
+          var voices = window.speechSynthesis.getVoices() || [];
+          var want = speechLang().toLowerCase();
+          var wantShort = want.split("-")[0];
+          for (var i = 0; i < voices.length; i++) {
+            if ((voices[i].lang || "").toLowerCase() === want) return voices[i];
+          }
+          for (var j = 0; j < voices.length; j++) {
+            if ((voices[j].lang || "").toLowerCase().indexOf(wantShort) === 0) return voices[j];
+          }
+          return null;
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function () {}; } catch (e) {}
+        }
+        function setSpeaking(on) {
+          state.speaking = on;
+          listenLabel.textContent = on ? t("stopListen") : t("listen");
+          listenBtn.classList.toggle("speaking", !!on);
+        }
+        function stopSpeaking() {
+          if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          setSpeaking(false);
+        }
+        function speakNarration() {
+          var text = narrationEl.value.trim() || promptEl.value.trim();
+          if (!text) { announce(t("announceNeedNarr")); narrationEl.focus(); return false; }
+          if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+            showError(t("errNoSpeech"));
+            return false;
+          }
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = speechLang();
+          var v = pickVoice();
+          if (v) u.voice = v;
+          u.rate = 1;
+          u.pitch = 1;
+          u.onend = function () { setSpeaking(false); };
+          u.onerror = function () { setSpeaking(false); };
+          setSpeaking(true);
+          announce(t("announceSpeaking"));
+          window.speechSynthesis.speak(u);
+          // Some Android/Chrome builds start speech paused; nudge it awake.
+          try { window.speechSynthesis.resume(); } catch (e) {}
+          return true;
+        }
+        listenBtn.addEventListener("click", function () {
+          if (state.speaking) { stopSpeaking(); return; }
+          speakNarration();
+        });
+        document.getElementById("playNarrBtn").addEventListener("click", function () {
+          if (state.speaking) { stopSpeaking(); return; }
+          speakNarration();
+        });
+        narrationEl.addEventListener("input", function () {
+          state.narrTouched = true;
+          narrCount.textContent = narrationEl.value.length;
+        });
+
+        // Voice starts when the video plays (if the checkbox is on).
+        video.addEventListener("play", function () {
+          if (!narrWithVideoEl.checked) return;
+          if (!state.videoUrl) return;
+          if (state.narrPlayedFor === state.videoUrl && state.speaking) return;
+          state.narrPlayedFor = state.videoUrl;
+          speakNarration();
+        });
+        video.addEventListener("pause", function () {
+          // Keep the voice going only if it was started with this video? Stop for a clean sync on replay.
+          // (Do not auto-stop on short pauses from buffering; only stop when video ends.)
+        });
+        video.addEventListener("ended", function () { state.narrPlayedFor = null; });
+
         /* ---------- language switcher ---------- */
+        function applyIdea(i) {
+          promptEl.value = I18N[lang].ideas[i];
+          titleEl.value = I18N[lang].ideaTitles[i] || "";
+          narrationEl.value = I18N[lang].narrations[i] || I18N[lang].ideas[i];
+          state.narrTouched = false;
+          charCount.textContent = promptEl.value.length;
+          narrCount.textContent = narrationEl.value.length;
+        }
         function renderIdeas() {
           ideasRow.innerHTML = "";
           I18N[lang].ideas.forEach(function (idea, i) {
@@ -650,9 +1176,7 @@
             b.className = "idea";
             b.textContent = idea;
             b.addEventListener("click", function () {
-              promptEl.value = idea;
-              titleEl.value = I18N[lang].ideaTitles[i] || "";
-              charCount.textContent = promptEl.value.length;
+              applyIdea(i);
               promptEl.focus();
               document.getElementById("criador").scrollIntoView({ behavior: "smooth", block: "start" });
             });
@@ -662,7 +1186,9 @@
 
         function setLang(next) {
           if (next !== "pt" && next !== "en") return;
+          var keepPrompt = promptEl.value, keepTitle = titleEl.value, keepNarr = narrationEl.value;
           lang = next;
+          stopSpeaking();
           document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
           document.title = t("title");
           var meta = document.querySelector("meta[name=\"description\"]");
@@ -680,8 +1206,14 @@
           });
           promptEl.placeholder = t("promptPlaceholder");
           titleEl.placeholder = t("titlePlaceholder");
+          narrationEl.placeholder = t("narrationPlaceholder");
+          listenLabel.textContent = state.speaking ? t("stopListen") : t("listen");
           if (!state.busy) generateLabel.textContent = t("generate");
+          // Keep what the user typed; only re-render the idea chips in the new language.
+          promptEl.value = keepPrompt; titleEl.value = keepTitle; narrationEl.value = keepNarr;
           renderIdeas();
+          if (!state.realBusy) realGenerateLabel.textContent = t("realGenerate");
+          applySessionUI();
         }
         document.getElementById("langPt").addEventListener("click", function () { setLang("pt"); });
         document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
@@ -699,14 +1231,24 @@
         }
         wireChips("styleChips", "data-style", function (v) { state.style = v; });
         wireChips("durationChips", "data-secs", function (v) { state.duration = parseInt(v, 10) || 9; });
+        wireChips("realDurationChips", "data-rsecs", function (v) { state.realDuration = parseInt(v, 10) || 1; });
+        realGenerateBtn.addEventListener("click", generateReal);
+        document.getElementById("useAnimatedBtn").addEventListener("click", function () {
+          generateBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          generateBtn.focus();
+        });
 
-        promptEl.addEventListener("input", function () { charCount.textContent = promptEl.value.length; });
-        document.getElementById("surpriseBtn").addEventListener("click", function () {
-          var list = I18N[lang].ideas;
-          var i = Math.floor(Math.random() * list.length);
-          promptEl.value = list[i];
-          titleEl.value = I18N[lang].ideaTitles[i] || "";
+        promptEl.addEventListener("input", function () {
           charCount.textContent = promptEl.value.length;
+          // Narration is prefilled from the prompt until the user edits it themselves.
+          if (!state.narrTouched) {
+            narrationEl.value = promptEl.value;
+            narrCount.textContent = narrationEl.value.length;
+          }
+        });
+        document.getElementById("surpriseBtn").addEventListener("click", function () {
+          var i = Math.floor(Math.random() * I18N[lang].ideas.length);
+          applyIdea(i);
           promptEl.focus();
         });
 
@@ -720,9 +1262,12 @@
           progressSpinner.style.display = spinning === false ? "none" : "";
         }
         function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
-        async function waitCountdown(seconds, pct) {
-          for (var s = seconds; s > 0; s--) {
-            setProgress(pct, t("statusWait"), fmt("statusWaitSub", { s: s }));
+        async function waitCountdown(seconds, pct, statusKey, subKey, extra) {
+          var total = Math.max(1, Math.round(seconds));
+          for (var s = total; s > 0; s--) {
+            var map = { s: s };
+            if (extra) Object.keys(extra).forEach(function (k) { map[k] = extra[k]; });
+            setProgress(pct, t(statusKey), fmt(subKey, map));
             await wait(1000);
           }
         }
@@ -732,14 +1277,27 @@
           return (n / (1024 * 1024)).toFixed(1) + " MB";
         }
 
-        /* ---------- image loading (Pollinations / Flux) ---------- */
+        /* ---------- image loading (Pollinations free tier) ----------
+           The free tier allows ~1 image every 45s per IP and answers 402 with a
+           Retry-After header when the pace is too fast. The loader below honors
+           that pace: it spaces requests ~47s apart and, on a 402, waits exactly
+           the time the server asks for before retrying. */
+        var lastImageAt = 0;
+        var IMAGE_GAP_S = 47;
+
         function fetchImage(url, timeoutMs) {
           return new Promise(function (resolve, reject) {
             var ctrl = ("AbortController" in window) ? new AbortController() : null;
             var timer = setTimeout(function () { if (ctrl) ctrl.abort(); reject(new Error("timeout")); }, timeoutMs);
             fetch(url, ctrl ? { signal: ctrl.signal } : {})
               .then(function (resp) {
-                if (!resp.ok) throw new Error("http " + resp.status);
+                if (!resp.ok) {
+                  var err = new Error("http " + resp.status);
+                  err.status = resp.status;
+                  var ra = parseInt(resp.headers.get("Retry-After") || "", 10);
+                  if (ra > 0) err.retryAfter = ra;
+                  throw err;
+                }
                 return resp.blob();
               })
               .then(function (blob) {
@@ -757,21 +1315,36 @@
         async function loadScene(basePrompt, idx, basePct) {
           var full = basePrompt + SCENE_SUFFIX[idx] + QUALITY;
           var seed = Math.floor(Math.random() * 900000) + 10000 + idx * 7919;
-          var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
-            "?width=" + W + "&height=" + H + "&model=flux&seed=" + seed + "&nologo=true";
+          function buildUrl(sd) {
+            return "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
+              "?width=" + W + "&height=" + H + "&model=flux&seed=" + sd + "&nologo=true";
+          }
+          var url = buildUrl(seed);
           var attempts = 0;
-          while (attempts < 3) {
+          while (attempts < 6) {
             attempts++;
+            // Keep the free tier's pace: ~47s between image requests.
+            if (lastImageAt) {
+              var sinceS = (Date.now() - lastImageAt) / 1000;
+              var needS = IMAGE_GAP_S - sinceS;
+              if (needS > 1) {
+                await waitCountdown(Math.ceil(needS), basePct, "statusPause", "statusPauseSub", {});
+              }
+            }
             setProgress(basePct, fmt("statusImg", { n: idx + 1 }), t("statusImgSub"));
             try {
-              return await fetchImage(url, 100000);
+              var loaded = await fetchImage(url, 100000);
+              lastImageAt = Date.now();
+              return loaded;
             } catch (err) {
-              if (attempts >= 3) throw err;
-              // Limite gratuito (~1 imagem / 45s): espera e tenta de novo com outra seed.
+              lastImageAt = Date.now();
+              if (attempts >= 6) throw err;
               seed += 131;
-              url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
-                "?width=" + W + "&height=" + H + "&model=flux&seed=" + seed + "&nologo=true";
-              await waitCountdown(20, basePct);
+              url = buildUrl(seed);
+              // On 402, wait exactly what the server asked for (+2s of slack);
+              // on any other failure, wait a full free-tier window.
+              var waitS = (err && err.retryAfter) ? Math.min(90, err.retryAfter + 2) : IMAGE_GAP_S;
+              await waitCountdown(waitS, basePct, "statusWait", "statusWaitSub", {});
             }
           }
         }
@@ -789,8 +1362,7 @@
           thumbs.appendChild(fig);
         }
 
-        /* ---------- Ken Burns drawing ---------- */
-        // Direções por cena: [zoomIn?, panX, panY]
+        /* ---------- Ken Burns + drifting light particles ---------- */
         var MOVES = [
           { zin: true,  px: 0.35, py: 0.15 },
           { zin: false, px: -0.30, py: 0.25 },
@@ -806,6 +1378,49 @@
           var cx = (W - dw) / 2 + move.px * maxX * (p - 0.5) * 2;
           var cy = (H - dh) / 2 + move.py * maxY * (p - 0.5) * 2;
           ctx.drawImage(img, cx, cy, dw, dh);
+        }
+        function makeParticles(count) {
+          var arr = [];
+          for (var i = 0; i < count; i++) {
+            arr.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              r: 0.9 + Math.random() * 2.4,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: -(0.12 + Math.random() * 0.45),
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.008 + Math.random() * 0.02,
+              hue: Math.random()
+            });
+          }
+          return arr;
+        }
+        function drawParticles(particles, elapsedMs) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          for (var i = 0; i < particles.length; i++) {
+            var pt = particles[i];
+            pt.x += pt.vx + Math.sin(elapsedMs / 1600 + pt.phase) * 0.18;
+            pt.y += pt.vy;
+            if (pt.y < -8) { pt.y = H + 8; pt.x = Math.random() * W; }
+            if (pt.x < -8) pt.x = W + 8;
+            if (pt.x > W + 8) pt.x = -8;
+            var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsedMs * pt.speed + pt.phase));
+            var alpha = 0.10 + 0.38 * tw;
+            var col = pt.hue > 0.5 ? "196,176,255" : "140,190,255";
+            var g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.r * 5);
+            g.addColorStop(0, "rgba(" + col + "," + alpha.toFixed(3) + ")");
+            g.addColorStop(1, "rgba(" + col + ",0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255," + (alpha * 0.9).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
         }
         function wrapTitle(text, maxWidth) {
           ctx.font = "800 62px Sora, Manrope, sans-serif";
@@ -848,8 +1463,8 @@
 
         function recordVideo(images, titleText) {
           return new Promise(function (resolve, reject) {
+            if (!window.MediaRecorder) { reject(new Error("norecorder")); return; }
             var mime = pickMime();
-            if (!mime && !window.MediaRecorder) { reject(new Error("norecorder")); return; }
             var stream = canvas.captureStream(30);
             var chunks = [];
             var rec;
@@ -868,6 +1483,7 @@
             var segMs = totalMs / images.length;
             var styleDef = STYLES[state.style];
             var fadeMs = styleDef.fade;
+            var particles = makeParticles(70);
             var start = null;
             recBadge.classList.add("show");
             rec.start(250);
@@ -876,8 +1492,8 @@
               if (start == null) start = ts;
               var el = ts - start;
               if (el >= totalMs) {
-                // último quadro limpo
                 drawScene(images[images.length - 1].img, 1, MOVES[images.length - 1], styleDef.move);
+                drawParticles(particles, el);
                 setTimeout(function () { try { rec.stop(); } catch (e) {} recBadge.classList.remove("show"); }, 120);
                 return;
               }
@@ -886,7 +1502,6 @@
               ctx.fillStyle = "#000";
               ctx.fillRect(0, 0, W, H);
               drawScene(images[idx].img, p, MOVES[idx], styleDef.move);
-              // crossfade para a próxima cena
               var remain = segMs - (el - idx * segMs);
               if (idx < images.length - 1 && remain < fadeMs) {
                 ctx.save();
@@ -894,7 +1509,7 @@
                 drawScene(images[idx + 1].img, 0, MOVES[idx + 1], styleDef.move);
                 ctx.restore();
               }
-              // título na primeira cena
+              drawParticles(particles, el);
               if (idx === 0 && titleText) {
                 var a = 1;
                 if (el < 450) a = el / 450;
@@ -916,6 +1531,32 @@
         }
         function hideError() { errorBox.classList.remove("show"); }
 
+        function showResult(blob) {
+          if (state.videoUrl) { URL.revokeObjectURL(state.videoUrl); }
+          state.videoUrl = URL.createObjectURL(blob);
+          state.narrPlayedFor = null;
+          canvas.hidden = true;
+          video.src = state.videoUrl;
+          video.hidden = false;
+          modeBadge.textContent = t("badgeAnim");
+          modeBadge.classList.add("show");
+          downloadBtn.href = state.videoUrl;
+          downloadBtn.setAttribute("download", "lumora-video.webm");
+          downloadLabel.textContent = t("downloadWebm");
+          downloadBtn.classList.remove("disabled");
+          downloadBtn.setAttribute("aria-disabled", "false");
+          resultActions.classList.add("show");
+          resultInfo.textContent = fmt("resultInfo", { d: state.duration, size: formatBytes(blob.size) });
+          resultPrompt.textContent = "“" + state.lastPrompt + "”";
+          resultMeta.classList.add("show");
+          setProgress(100, t("statusDone"), t("statusDoneSub"), false);
+          announce(t("announceReady"));
+          try {
+            var pr = video.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } catch (e) {}
+        }
+
         async function generate() {
           if (state.busy) return;
           var promptText = promptEl.value.trim();
@@ -925,21 +1566,24 @@
             showError(t("announceNeedPrompt"));
             return;
           }
-          if (!window.MediaRecorder || !canvas.captureStream) {
-            showError(t("errNoRecorder"));
-            return;
+          if (!narrationEl.value.trim() && !state.narrTouched) {
+            narrationEl.value = promptText;
+            narrCount.textContent = narrationEl.value.length;
           }
           hideError();
+          stopSpeaking();
           state.busy = true;
           state.lastPrompt = promptText;
           generateBtn.disabled = true;
           generateLabel.textContent = t("generating");
           announce(t("announceGenerating"));
 
-          // limpa resultado anterior
           if (state.videoUrl) { URL.revokeObjectURL(state.videoUrl); state.videoUrl = null; }
+          state.narrPlayedFor = null;
           video.hidden = true;
           video.removeAttribute("src");
+          try { video.load(); } catch (e) {}
+          modeBadge.classList.remove("show");
           resultActions.classList.remove("show");
           resultMeta.classList.remove("show");
           downloadBtn.classList.add("disabled");
@@ -947,6 +1591,18 @@
           downloadBtn.removeAttribute("href");
           thumbs.innerHTML = "";
           thumbs.classList.remove("show");
+          stageEmpty.hidden = false;
+
+          // Animated version, built in the browser from 3 AI-drawn scenes.
+          setProgress(6, t("statusPrep"), "");
+          if (!window.MediaRecorder || !canvas.captureStream) {
+            progressBox.classList.remove("show");
+            showError(t("errNoRecorder"));
+            state.busy = false;
+            generateBtn.disabled = false;
+            generateLabel.textContent = t("generate");
+            return;
+          }
           stageEmpty.hidden = true;
           canvas.hidden = false;
           ctx.fillStyle = "#07071a";
@@ -956,28 +1612,13 @@
           var loaded = [];
           try {
             for (var i = 0; i < 3; i++) {
-              var item = await loadScene(fullPrompt, i, 4 + i * 18);
+              var item = await loadScene(fullPrompt, i, 10 + i * 16);
               loaded.push(item);
               addThumb(item, i);
-              setProgress(8 + (i + 1) * 17, fmt("statusImg", { n: Math.min(3, i + 2) }), t("statusImgSub"));
-              if (i < 2) await wait(2500); // respiro entre imagens (limite gratuito)
             }
             setProgress(60, t("statusAnim"), fmt("statusAnimSub", { s: state.duration }));
             var blob = await recordVideo(loaded, titleEl.value.trim());
-            state.videoUrl = URL.createObjectURL(blob);
-            canvas.hidden = true;
-            video.src = state.videoUrl;
-            video.hidden = false;
-            downloadBtn.href = state.videoUrl;
-            downloadBtn.classList.remove("disabled");
-            downloadBtn.setAttribute("aria-disabled", "false");
-            resultActions.classList.add("show");
-            resultInfo.textContent = fmt("resultInfo", { d: state.duration, size: formatBytes(blob.size) });
-            resultPrompt.textContent = "“" + state.lastPrompt + "”";
-            resultMeta.classList.add("show");
-            setProgress(100, t("statusDone"), t("statusDoneSub"), false);
-            announce(t("announceReady"));
-            try { video.play(); } catch (e) {}
+            showResult(blob);
           } catch (err) {
             recBadge.classList.remove("show");
             canvas.hidden = true;
@@ -987,7 +1628,6 @@
               : (err && err.message === "timeout") ? t("errTimeout") : t("errImg");
             showError(msg);
           } finally {
-            loaded.forEach(function (it) { /* mantém thumbs visíveis; URLs vivem até o próximo vídeo */ });
             state.busy = false;
             generateBtn.disabled = false;
             generateLabel.textContent = t("generate");
@@ -1002,6 +1642,8 @@
         });
 
         setLang("pt");
+        applySessionUI();
+        checkSession();
       })();
     </script>
   </body>

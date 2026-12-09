@@ -164,6 +164,102 @@
       }
       .paid-msg[hidden]{display:none}
 
+      .pix-box{
+        margin-top:18px;padding:14px;border-radius:12px;
+        background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+        text-align:center;
+      }
+      .pix-label{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+      .pix-key{
+        margin:10px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:13.5px;line-height:1.55;color:#ffffff;word-break:break-all;
+        background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);
+        border-radius:8px;padding:10px 12px;user-select:all;
+      }
+      .pix-copy{
+        margin-top:12px;width:100%;
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        padding:11px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:14px;line-height:1;
+        background:rgba(139,92,246,.16);color:#ddd6fe;border:1px solid rgba(139,92,246,.35);
+        cursor:pointer;min-height:44px;
+      }
+      .pix-copy:hover{background:rgba(139,92,246,.26);color:#ffffff}
+      .pix-copy svg{width:15px;height:15px;flex:0 0 auto}
+      .pix-feedback{margin:8px 0 0;font-size:13px;color:#a7f3d0;min-height:18px;line-height:1.4}
+      .pix-feedback:empty{min-height:0;margin-top:0}
+
+      /* Conta: entrar / criar conta — Account: sign in / create account */
+      .account{
+        margin-top:36px;
+        background:var(--card-2);
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        padding:28px 26px 26px;
+        max-width:680px;margin-left:auto;margin-right:auto;
+        text-align:center;
+      }
+      .account h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+      .account h2 .grad{
+        background:linear-gradient(92deg,#c4b5fd,#818cf8,#60a5fa);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .account-sub{margin:10px auto 0;color:var(--muted);font-size:15px;line-height:1.6;max-width:480px}
+      .account-form{
+        margin-top:22px;display:flex;flex-direction:column;gap:14px;
+        max-width:420px;margin-left:auto;margin-right:auto;text-align:left;
+      }
+      .account-form[hidden]{display:none}
+      .field label{display:block;font-size:13.5px;font-weight:600;color:#cbd2ff;margin-bottom:6px}
+      .field input{
+        width:100%;
+        background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);
+        border-radius:12px;padding:13px 16px;color:#ffffff;
+        font:inherit;font-size:15px;line-height:1.2;min-height:48px;
+      }
+      .field input::placeholder{color:var(--muted-2)}
+      .field input:focus{outline:2px solid rgba(139,92,246,.55);outline-offset:1px;border-color:rgba(139,92,246,.5)}
+      .account-actions{display:flex;gap:10px;margin-top:2px}
+      .btn-acc{
+        flex:1 1 0;
+        display:inline-flex;align-items:center;justify-content:center;
+        padding:13px 18px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;line-height:1;
+        border:1px solid transparent;cursor:pointer;min-height:48px;text-align:center;
+      }
+      .btn-acc-primary{
+        background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;
+        box-shadow:0 10px 24px rgba(124,58,237,.28);
+      }
+      .btn-acc-primary:hover{filter:brightness(1.07)}
+      .btn-acc-ghost{
+        background:rgba(255,255,255,.04);color:#eef0ff;border-color:rgba(255,255,255,.12);
+      }
+      .btn-acc-ghost:hover{background:rgba(255,255,255,.08)}
+      .btn-acc:disabled{opacity:.6;cursor:wait;filter:none}
+      .account-msg{margin:2px 0 0;font-size:14px;line-height:1.55;text-align:center}
+      .account-msg:empty{margin-top:0}
+      .account-msg.error{color:#fca5a5}
+      .account-msg.info{color:var(--muted)}
+      .account-msg.ok{color:#a7f3d0}
+      .account-user{margin-top:8px}
+      .account-user[hidden]{display:none}
+      .account-hello{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+      .plan-status{
+        margin:14px auto 0;display:inline-flex;align-items:center;gap:10px;
+        padding:12px 18px;border-radius:999px;
+        font-size:15px;font-weight:700;line-height:1.35;
+      }
+      .plan-status svg{width:18px;height:18px;flex:0 0 auto}
+      .plan-status.is-paid{
+        background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#a7f3d0;
+      }
+      .plan-status.is-paid svg{color:#34d399}
+      .plan-status.is-free{
+        background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#d6daf3;
+      }
+      .plan-status.is-free svg{color:#a7aed1}
+      .logout-wrap{margin-top:18px}
+      .logout-wrap .btn-acc{flex:0 0 auto;padding-left:26px;padding-right:26px}
+
       .note{
         margin:22px auto 0;max-width:680px;text-align:center;color:var(--muted-2);font-size:14px;line-height:1.6;padding:0 8px;
       }
@@ -222,7 +318,7 @@
         <article class="card">
           <span class="badge badge-free" data-i18n="freeBadge">Para testar</span>
           <div class="plan-name" data-i18n="freeName">Grátis</div>
-          <p class="desc" data-i18n="freeDesc">Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.</p>
+          <p class="desc" data-i18n="freeDesc">Para conhecer o Lumora: 1 vídeo e 1 imagem por dia, sem pagar nada.</p>
 
           <div class="price">
             <strong data-i18n="freePrice">R$ 0</strong>
@@ -247,7 +343,7 @@
             </li>
             <li class="muted">
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span data-i18n="freeF4">Com limite de uso — uma geração por vez</span>
+              <span data-i18n="freeF4">1 vídeo e 1 imagem por dia</span>
             </li>
             <li class="muted">
               <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -265,9 +361,9 @@
           <p class="desc" data-i18n="paidDesc">Para quem cria todo dia e quer mais, sem espera e com qualidade maior.</p>
 
           <div class="price paid-price">
-            <strong data-i18n="paidPrice">R$ 29,90/mês</strong>
+            <strong data-i18n="paidPrice">R$ 59,90/mês</strong>
           </div>
-          <p class="price-note" data-i18n="paidNote">Pagamento por Pix em breve.</p>
+          <p class="price-note" data-i18n="paidNote">Assine pelo Mercado Pago: Pix ou cartão.</p>
 
           <div class="divider"></div>
 
@@ -294,12 +390,57 @@
             </li>
           </ul>
 
-          <button class="btn btn-primary" type="button" id="subscribeBtn" aria-controls="paidMsg" aria-expanded="false" data-i18n="paidBtn">Assinar</button>
-          <p class="paid-msg" id="paidMsg" role="status" aria-live="polite" hidden data-i18n="paidMsg">Assinatura em breve — o pagamento será por Pix.</p>
+          <a class="btn btn-primary" href="https://mpago.la/16CBREG" target="_blank" rel="noopener noreferrer" data-i18n="paidBtn">Assinar</a>
+
+          <div class="pix-box">
+            <p class="pix-label" data-i18n="pixLabel">Ou pague via Pix com a chave abaixo</p>
+            <p class="pix-key" id="pixKey">3bec25e9-0329-48b2-83cb-89b2734b3827</p>
+            <button class="pix-copy" type="button" id="pixCopyBtn" aria-describedby="pixFeedback">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span data-i18n="pixCopy">Copiar chave</span>
+            </button>
+            <p class="pix-feedback" id="pixFeedback" role="status" aria-live="polite"></p>
+          </div>
         </article>
       </section>
 
-      <p class="note" data-i18n-html="note">O plano <strong>Pago</strong> custa <strong>R$ 29,90/mês</strong> e a assinatura por Pix chega em breve. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
+      <section class="account" data-i18n-aria="accAria" aria-label="Entrar ou criar conta">
+        <h2 data-i18n-html="accTitle">Entrar / <span class="grad">Criar conta</span></h2>
+        <p class="account-sub" data-i18n="accSub">Entre com seu e-mail e senha para usar o seu plano. Depois que o pagamento por Pix for confirmado, o plano Pago é ativado na sua conta.</p>
+
+        <form class="account-form" id="accountForm" novalidate>
+          <div class="field">
+            <label for="nameInput" data-i18n="accNameLabel">Nome (só para criar conta)</label>
+            <input type="text" id="nameInput" autocomplete="name" data-i18n-ph="accNamePh" placeholder="Seu nome" />
+          </div>
+          <div class="field">
+            <label for="emailInput" data-i18n="accEmailLabel">E-mail</label>
+            <input type="email" id="emailInput" autocomplete="email" data-i18n-ph="accEmailPh" placeholder="voce@exemplo.com" />
+          </div>
+          <div class="field">
+            <label for="passwordInput" data-i18n="accPassLabel">Senha</label>
+            <input type="password" id="passwordInput" autocomplete="current-password" data-i18n-ph="accPassPh" placeholder="Sua senha" />
+          </div>
+          <div class="account-actions">
+            <button type="submit" class="btn-acc btn-acc-primary" id="loginBtn" data-i18n="accLoginBtn">Entrar</button>
+            <button type="button" class="btn-acc btn-acc-ghost" id="signupBtn" data-i18n="accSignupBtn">Criar conta</button>
+          </div>
+          <p class="account-msg" id="accountMsg" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="account-user" id="accountUser" hidden>
+          <p class="account-hello" id="accountHello"></p>
+          <p class="plan-status is-free" id="accountPlan" role="status" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5 10.8 15.2 16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="accountPlanText"></span>
+          </p>
+          <div class="logout-wrap">
+            <button type="button" class="btn-acc btn-acc-ghost" id="logoutBtn" data-i18n="accLogoutBtn">Sair</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="note" data-i18n-html="note">O plano <strong>Pago</strong> custa <strong>R$ 59,90/mês</strong>. Assine pelo Mercado Pago ou pague via Pix com a chave acima. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
 
       <footer>Lumora AI © 2026 &nbsp;|&nbsp; Imagine. Create. Evolve.</footer>
     </main>
@@ -321,29 +462,54 @@
           heroSub: "Comece de graça, sem cadastro, para testar o chat e as imagens. Quando precisar de mais velocidade e qualidade, o plano Pago libera tudo.",
           freeBadge: "Para testar",
           freeName: "Grátis",
-          freeDesc: "Para conhecer o Lumora e criar suas primeiras ideias, sem pagar nada.",
+          freeDesc: "Para conhecer o Lumora: 1 vídeo e 1 imagem por dia, sem pagar nada.",
           freePrice: "R$ 0",
           freePeriod: "/ para sempre",
           freeNote: "Sem cadastro e sem chave de API.",
           freeF1: "Chat com IA em português",
           freeF2: "Geração de imagens gratuita",
           freeF3: "Ideal para testar e aprender",
-          freeF4: "Com limite de uso — uma geração por vez",
+          freeF4: "1 vídeo e 1 imagem por dia",
           freeF5: "Mais devagar, com uma pausa entre as gerações",
           freeBtn: "Começar grátis",
           paidBadge: "Recomendado",
           paidName: "Pago",
           paidDesc: "Para quem cria todo dia e quer mais, sem espera e com qualidade maior.",
-          paidPrice: "R$ 29,90/mês",
-          paidNote: "Pagamento por Pix em breve.",
+          paidPrice: "R$ 59,90/mês",
+          paidNote: "Assine pelo Mercado Pago: Pix ou cartão.",
           paidF1: "Tudo do plano Grátis",
           paidF2: "Muito mais gerações de chat e imagens",
           paidF3: "Mais rápido, sem espera",
           paidF4: "Imagens em qualidade maior",
           paidF5: "Geração de vídeo",
           paidBtn: "Assinar",
-          paidMsg: "Assinatura em breve — o pagamento será por Pix.",
-          note: "O plano <strong>Pago</strong> custa <strong>R$ 29,90/mês</strong> e a assinatura por Pix chega em breve. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>."
+          pixLabel: "Ou pague via Pix com a chave abaixo",
+          pixCopy: "Copiar chave",
+          pixCopied: "Chave copiada!",
+          pixCopyFail: "Não foi possível copiar. Selecione a chave e copie manualmente.",
+          accAria: "Entrar ou criar conta",
+          accTitle: 'Entrar / <span class="grad">Criar conta</span>',
+          accSub: "Entre com seu e-mail e senha para usar o seu plano. Depois que o pagamento por Pix for confirmado, o plano Pago é ativado na sua conta.",
+          accNameLabel: "Nome (só para criar conta)",
+          accNamePh: "Seu nome",
+          accEmailLabel: "E-mail",
+          accEmailPh: "voce@exemplo.com",
+          accPassLabel: "Senha",
+          accPassPh: "Sua senha",
+          accLoginBtn: "Entrar",
+          accSignupBtn: "Criar conta",
+          accLogoutBtn: "Sair",
+          accHello: "Olá, {name}",
+          accPaidUntil: "Plano Pago ativo até {date}",
+          accFreePlan: "Plano Grátis",
+          accEmptyLogin: "Digite seu e-mail e sua senha para entrar.",
+          accEmptySignup: "Para criar a conta, preencha nome, e-mail e senha.",
+          accLoginFail: "E-mail ou senha incorretos. Confira e tente de novo.",
+          accSignupFail: "Não foi possível criar a conta. Confira os dados e tente de novo.",
+          accSignupOk: "Conta criada! Agora toque em Entrar.",
+          accNetwork: "Não foi possível falar com o servidor agora. Tente novamente em instantes.",
+          accWait: "Aguarde…",
+          note: "O plano <strong>Pago</strong> custa <strong>R$ 59,90/mês</strong>. Assine pelo Mercado Pago ou pague via Pix com a chave acima. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>."
         },
         en: {
           title: "Plans — Lumora AI",
@@ -360,29 +526,54 @@
           heroSub: "Start for free, no sign-up needed, to try the chat and images. When you need more speed and quality, the Paid plan unlocks everything.",
           freeBadge: "To try",
           freeName: "Free",
-          freeDesc: "Discover Lumora and create your first ideas, without paying anything.",
+          freeDesc: "Discover Lumora: 1 video and 1 image per day, without paying anything.",
           freePrice: "$0",
           freePeriod: "/ forever",
           freeNote: "No sign-up and no API key needed.",
           freeF1: "AI chat in English",
           freeF2: "Free image generation",
           freeF3: "Perfect for trying and learning",
-          freeF4: "With a usage limit — one generation at a time",
+          freeF4: "1 video and 1 image per day",
           freeF5: "Slower, with a pause between generations",
           freeBtn: "Start for free",
           paidBadge: "Recommended",
           paidName: "Paid",
           paidDesc: "For people who create every day and want more, with no waiting and higher quality.",
-          paidPrice: "R$ 29,90/month",
-          paidNote: "Payment by Pix coming soon.",
+          paidPrice: "R$ 59,90/month",
+          paidNote: "Subscribe via Mercado Pago: Pix or card.",
           paidF1: "Everything in the Free plan",
           paidF2: "Many more chat and image generations",
           paidF3: "Faster, with no waiting",
           paidF4: "Higher-quality images",
           paidF5: "Video generation",
           paidBtn: "Subscribe",
-          paidMsg: "Subscription coming soon — payment will be by Pix.",
-          note: "The <strong>Paid</strong> plan costs <strong>R$ 29,90/month</strong> and subscription by Pix is coming soon. For now, you can already use everything available in the <strong>Free</strong> plan."
+          pixLabel: "Or pay via Pix with the key below",
+          pixCopy: "Copy key",
+          pixCopied: "Key copied!",
+          pixCopyFail: "Could not copy. Select the key and copy it manually.",
+          accAria: "Sign in or create account",
+          accTitle: 'Sign in / <span class="grad">Create account</span>',
+          accSub: "Sign in with your email and password to use your plan. Once your Pix payment is confirmed, the Paid plan is activated on your account.",
+          accNameLabel: "Name (only for creating an account)",
+          accNamePh: "Your name",
+          accEmailLabel: "Email",
+          accEmailPh: "you@example.com",
+          accPassLabel: "Password",
+          accPassPh: "Your password",
+          accLoginBtn: "Sign in",
+          accSignupBtn: "Create account",
+          accLogoutBtn: "Sign out",
+          accHello: "Hello, {name}",
+          accPaidUntil: "Paid plan active until {date}",
+          accFreePlan: "Free plan",
+          accEmptyLogin: "Enter your email and password to sign in.",
+          accEmptySignup: "To create your account, fill in your name, email and password.",
+          accLoginFail: "Incorrect email or password. Check them and try again.",
+          accSignupFail: "We couldn't create your account. Check the details and try again.",
+          accSignupOk: "Account created! Now tap Sign in.",
+          accNetwork: "We couldn't reach the server right now. Please try again in a moment.",
+          accWait: "Please wait…",
+          note: "The <strong>Paid</strong> plan costs <strong>R$ 59,90/month</strong>. Subscribe via Mercado Pago or pay via Pix with the key above. For now, you can already use everything available in the <strong>Free</strong> plan."
         }
       };
 
@@ -408,6 +599,12 @@
           var akey = ariaEls[k].getAttribute("data-i18n-aria");
           if (dict[akey] != null) ariaEls[k].setAttribute("aria-label", dict[akey]);
         }
+        var phEls = document.querySelectorAll("[data-i18n-ph]");
+        for (var p = 0; p < phEls.length; p++) {
+          var pkey = phEls[p].getAttribute("data-i18n-ph");
+          if (dict[pkey] != null) phEls[p].setAttribute("placeholder", dict[pkey]);
+        }
+        if (typeof renderAccount === "function") renderAccount();
 
         var btns = document.querySelectorAll("[data-lang-btn]");
         for (var b = 0; b < btns.length; b++) {
@@ -415,6 +612,9 @@
           if (isActive) { btns[b].classList.add("active"); } else { btns[b].classList.remove("active"); }
           btns[b].setAttribute("aria-pressed", isActive ? "true" : "false");
         }
+
+        var fb = document.getElementById("pixFeedback");
+        if (fb) fb.textContent = "";
       }
 
       var langBtns = document.querySelectorAll("[data-lang-btn]");
@@ -424,16 +624,251 @@
         });
       }
 
-      var subscribeBtn = document.getElementById("subscribeBtn");
-      var paidMsg = document.getElementById("paidMsg");
-      if (subscribeBtn && paidMsg) {
-        subscribeBtn.addEventListener("click", function () {
+      var pixCopyBtn = document.getElementById("pixCopyBtn");
+      var pixKey = document.getElementById("pixKey");
+      var pixFeedback = document.getElementById("pixFeedback");
+      if (pixCopyBtn && pixKey && pixFeedback) {
+        pixCopyBtn.addEventListener("click", function () {
           var dict = translations[currentLang] || translations.pt;
-          if (dict.paidMsg != null) paidMsg.textContent = dict.paidMsg;
-          paidMsg.hidden = false;
-          subscribeBtn.setAttribute("aria-expanded", "true");
+          var key = pixKey.textContent.replace(/\s+/g, "");
+          function showCopied() { pixFeedback.textContent = dict.pixCopied; }
+          function showFail() { pixFeedback.textContent = dict.pixCopyFail; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(key).then(showCopied, function () {
+              if (!fallbackCopy()) showFail(); else showCopied();
+            });
+          } else {
+            if (fallbackCopy()) showCopied(); else showFail();
+          }
+          function fallbackCopy() {
+            try {
+              var range = document.createRange();
+              range.selectNodeContents(pixKey);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+              var ok = document.execCommand("copy");
+              sel.removeAllRanges();
+              return ok;
+            } catch (e) { return false; }
+          }
         });
       }
+
+      /* Conta: login / cadastro via API da Lumora — Account: login / signup via the Lumora API */
+      var API_URL = "https://script.google.com/macros/s/AKfycbxb6MMoUhQXQaykhTEnQBT5CwIYaKQvEnrscV5ibqLyxi2NgOUZw5DtPOdirYVqhB8s/exec";
+      var sessionUser = null;
+
+      var accountForm = document.getElementById("accountForm");
+      var accountUserEl = document.getElementById("accountUser");
+      var nameInput = document.getElementById("nameInput");
+      var emailInput = document.getElementById("emailInput");
+      var passwordInput = document.getElementById("passwordInput");
+      var loginBtn = document.getElementById("loginBtn");
+      var signupBtn = document.getElementById("signupBtn");
+      var logoutBtn = document.getElementById("logoutBtn");
+      var accountMsg = document.getElementById("accountMsg");
+      var accountHello = document.getElementById("accountHello");
+      var accountPlan = document.getElementById("accountPlan");
+      var accountPlanText = document.getElementById("accountPlanText");
+
+      function dict() { return translations[currentLang] || translations.pt; }
+
+      function showAccountMsg(text, kind) {
+        if (!accountMsg) return;
+        accountMsg.textContent = text || "";
+        accountMsg.className = "account-msg" + (kind ? " " + kind : "");
+      }
+
+      function setAccountBusy(busy) {
+        if (loginBtn) loginBtn.disabled = busy;
+        if (signupBtn) signupBtn.disabled = busy;
+      }
+
+      function apiPost(payload) {
+        return fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          return r.text().then(function (t) {
+            try { return JSON.parse(t); } catch (e) { return null; }
+          });
+        });
+      }
+
+      function getToken() {
+        try { return localStorage.getItem("lumora_session"); } catch (e) { return null; }
+      }
+      function saveToken(token) {
+        try { localStorage.setItem("lumora_session", token); } catch (e) {}
+      }
+      function clearToken() {
+        try { localStorage.removeItem("lumora_session"); } catch (e) {}
+      }
+
+      function pickName(d) {
+        if (!d) return "";
+        if (d.name) return String(d.name);
+        if (d.user && d.user.name) return String(d.user.name);
+        if (d.email) return String(d.email);
+        if (d.user && d.user.email) return String(d.user.email);
+        return "";
+      }
+      function pickExpires(d) {
+        if (!d) return "";
+        var v = d.expires || d.paidUntil || d.expiresAt || d.validUntil || d.paid_until || "";
+        if (!v && d.user) v = d.user.expires || d.user.paidUntil || "";
+        return v ? String(v) : "";
+      }
+      function pickPaid(d) {
+        if (!d) return false;
+        if (typeof d.paid === "boolean") return d.paid;
+        if (d.user && typeof d.user.paid === "boolean") return d.user.paid;
+        if (d.plan) {
+          var p = String(d.plan).toLowerCase();
+          return p === "paid" || p === "pago";
+        }
+        if (d.user && d.user.plan) {
+          var up = String(d.user.plan).toLowerCase();
+          return up === "paid" || up === "pago";
+        }
+        var exp = pickExpires(d);
+        if (exp) {
+          var t = Date.parse(exp);
+          if (!isNaN(t)) return t > Date.now();
+        }
+        return false;
+      }
+
+      function formatDate(v) {
+        var t = Date.parse(v);
+        if (isNaN(t)) return String(v);
+        var dt = new Date(t);
+        try {
+          return dt.toLocaleDateString(currentLang === "en" ? "en-US" : "pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+        } catch (e) {
+          return dt.toISOString().slice(0, 10);
+        }
+      }
+
+      function applyUser(d) {
+        sessionUser = {
+          name: pickName(d),
+          paid: pickPaid(d),
+          expires: pickExpires(d)
+        };
+        renderAccount();
+      }
+
+      function renderAccount() {
+        if (!accountForm || !accountUserEl) return;
+        var d = dict();
+        if (sessionUser) {
+          accountForm.hidden = true;
+          accountUserEl.hidden = false;
+          accountHello.textContent = d.accHello.replace("{name}", sessionUser.name || "");
+          if (sessionUser.paid) {
+            accountPlan.className = "plan-status is-paid";
+            accountPlanText.textContent = sessionUser.expires
+              ? d.accPaidUntil.replace("{date}", formatDate(sessionUser.expires))
+              : d.accPaidUntil.replace(" {date}", "").replace("{date}", "");
+          } else {
+            accountPlan.className = "plan-status is-free";
+            accountPlanText.textContent = d.accFreePlan;
+          }
+        } else {
+          accountForm.hidden = false;
+          accountUserEl.hidden = true;
+        }
+      }
+
+      function handleLogin() {
+        var d = dict();
+        var email = emailInput.value.replace(/\s+/g, "");
+        var password = passwordInput.value;
+        if (!email || !password) { showAccountMsg(d.accEmptyLogin, "error"); return; }
+        setAccountBusy(true);
+        showAccountMsg(d.accWait, "info");
+        apiPost({ action: "login", email: email, password: password }).then(function (res) {
+          setAccountBusy(false);
+          var token = res && (res.token || res.session || res.sessionToken);
+          if (res && (res.ok === true || res.success === true || token)) {
+            if (token) saveToken(token);
+            passwordInput.value = "";
+            showAccountMsg("", "");
+            applyUser(res);
+          } else {
+            showAccountMsg(d.accLoginFail, "error");
+          }
+        }).catch(function () {
+          setAccountBusy(false);
+          showAccountMsg(d.accNetwork, "error");
+        });
+      }
+
+      function handleSignup() {
+        var d = dict();
+        var name = nameInput.value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        var email = emailInput.value.replace(/\s+/g, "");
+        var password = passwordInput.value;
+        if (!name || !email || !password) { showAccountMsg(d.accEmptySignup, "error"); return; }
+        setAccountBusy(true);
+        showAccountMsg(d.accWait, "info");
+        apiPost({ action: "signup", name: name, email: email, password: password }).then(function (res) {
+          setAccountBusy(false);
+          var token = res && (res.token || res.session || res.sessionToken);
+          if (res && (res.ok === true || res.success === true || token)) {
+            passwordInput.value = "";
+            if (token) {
+              saveToken(token);
+              showAccountMsg("", "");
+              applyUser(res);
+            } else {
+              showAccountMsg(d.accSignupOk, "ok");
+            }
+          } else {
+            showAccountMsg(d.accSignupFail, "error");
+          }
+        }).catch(function () {
+          setAccountBusy(false);
+          showAccountMsg(d.accNetwork, "error");
+        });
+      }
+
+      if (accountForm) {
+        accountForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          handleLogin();
+        });
+      }
+      if (signupBtn) {
+        signupBtn.addEventListener("click", handleSignup);
+      }
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+          clearToken();
+          sessionUser = null;
+          if (passwordInput) passwordInput.value = "";
+          showAccountMsg("", "");
+          renderAccount();
+        });
+      }
+
+      /* Ao carregar: se há sessão salva, confirma na API — On load: check the saved session */
+      (function checkSession() {
+        var token = getToken();
+        if (!token) return;
+        apiPost({ action: "me", token: token }).then(function (res) {
+          if (res && (res.ok === true || res.success === true || res.name || res.email || (res.user && (res.user.name || res.user.email)))) {
+            applyUser(res);
+          } else {
+            clearToken();
+          }
+        }).catch(function () {
+          /* Sem rede agora: mantém o token salvo para a próxima visita */
+        });
+      })();
 
       setLang("pt");
     </script>
