@@ -36,6 +36,25 @@
     .card .open { color: #a9a8ff; font-size: 14px; font-weight: bold; margin-top: 14px; display: block; }
     .lang-switch button { background: transparent; border: 1px solid #27345b; color: #c4c9e8; padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; margin-left: 6px; }
     .lang-switch button.active { background: #6658ed; color: white; border-color: #6658ed; }
+    .section { padding: 40px 8% 60px; text-align: center; }
+    .section h2 { font-size: 32px; margin-bottom: 12px; }
+    .section .sub { color: #aeb8d8; line-height: 1.7; max-width: 620px; margin: 0 auto 30px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: left; }
+    .step { background: #101831; border: 1px solid #27345b; border-radius: 16px; padding: 26px; }
+    .step .num { font-size: 28px; color: #a9a8ff; font-weight: bold; }
+    .step h3 { margin: 12px 0 8px; font-size: 18px; }
+    .step p { color: #aeb8d8; line-height: 1.6; font-size: 14px; }
+    .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .examples img { width: 100%; border-radius: 16px; border: 1px solid #27345b; display: block; }
+    .examples p { color: #aeb8d8; font-size: 14px; margin-top: 10px; }
+    .cta { background: linear-gradient(90deg, #6658ed, #287eea); border-radius: 20px; padding: 45px 25px; margin: 0 8% 70px; text-align: center; }
+    .cta h2 { font-size: 30px; margin-bottom: 12px; }
+    .cta p { color: #e6e9ff; margin-bottom: 22px; }
+    .cta a { background: white; color: #3b2fd6; padding: 14px 26px; border-radius: 9px; font-weight: bold; text-decoration: none; display: inline-block; }
+    .faq { max-width: 700px; margin: 0 auto; text-align: left; }
+    .faq details { background: #101831; border: 1px solid #27345b; border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+    .faq summary { cursor: pointer; font-weight: bold; }
+    .faq p { color: #aeb8d8; line-height: 1.6; margin-top: 10px; font-size: 14px; }
     .hero {
       text-align: center;
       padding: 100px 20px 65px;
@@ -150,7 +169,58 @@
         <span class="open"><span data-i18n="openChat">Conversar →</span></span>
         </a>
       </article>
+      <article class="card">
+        <a href="video.html">
+        <div class="icon">🎬</div>
+        <h2>AI Video</h2>
+        <p data-i18n="cardVideo2">Crie vídeos animados a partir das suas ideias, direto no navegador.</p>
+        <span class="open" data-i18n="openVideo">Criar vídeo →</span>
+        </a>
+      </article>
+      <article class="card">
+        <a href="studio.html">
+        <div class="icon">🎨</div>
+        <h2>Creative Studio</h2>
+        <p data-i18n="cardStudio2">Edite imagens, adicione textos e filtros e baixe suas criações.</p>
+        <span class="open" data-i18n="openStudio">Abrir estúdio →</span>
+        </a>
+      </article>
     </section>
+
+    <section class="section" id="como-funciona">
+      <h2 data-i18n="howTitle">Como funciona</h2>
+      <p class="sub" data-i18n="howSub">Em três passos você já está criando, sem baixar nada e sem criar conta.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Escreva sua ideia</h3><p data-i18n="step1p">Descreva o que você quer em português ou em inglês.</p></div>
+        <div class="step"><div class="num">2</div><h3 data-i18n="step2t">Escolha a ferramenta</h3><p data-i18n="step2p">Imagens, chat, vídeo ou estúdio, tudo no mesmo lugar.</p></div>
+        <div class="step"><div class="num">3</div><h3 data-i18n="step3t">Baixe e use</h3><p data-i18n="step3p">Baixe sua criação e use onde quiser, nas suas redes e projetos.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="exTitle">Feito com a Lumora</h2>
+      <p class="sub" data-i18n="exSub">Alguns exemplos do que você pode criar com uma frase.</p>
+      <div class="examples">
+        <div><img src="https://image.pollinations.ai/prompt/a%20magical%20castle%20floating%20in%20the%20sky%20at%20sunset%2C%20detailed%20creative%20style?width=768&height=768&model=flux&nologo=true" alt="Castelo mágico"><p data-i18n="ex1">Castelo mágico no céu</p></div>
+        <div><img src="https://image.pollinations.ai/prompt/a%20futuristic%20city%20with%20flying%20cars%20at%20night%2C%20neon%20lights%2C%20detailed%20creative%20style?width=768&height=768&model=flux&nologo=true" alt="Cidade futurista"><p data-i18n="ex2">Cidade futurista à noite</p></div>
+        <div><img src="https://image.pollinations.ai/prompt/a%20cute%20robot%20gardening%20flowers%20in%20a%20sunny%20garden%2C%20detailed%20creative%20style?width=768&height=768&model=flux&nologo=true" alt="Robô no jardim"><p data-i18n="ex3">Robô cuidando do jardim</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="faqTitle">Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary data-i18n="faq1q">Preciso criar uma conta?</summary><p data-i18n="faq1a">Não. A Lumora funciona sem login e sem baixar nada.</p></details>
+        <details><summary data-i18n="faq2q">É grátis mesmo?</summary><p data-i18n="faq2a">Sim, o plano grátis deixa você criar imagens, conversar com a assistente e usar o estúdio. O plano pago, com mais criações e sem espera, chega em breve.</p></details>
+        <details><summary data-i18n="faq3q">Posso usar em português e inglês?</summary><p data-i18n="faq3a">Sim, o site inteiro tem o botão PT | EN no topo de cada página.</p></details>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h2 data-i18n="ctaTitle">Pronta para criar?</h2>
+      <p data-i18n="ctaSub">Comece agora, grátis, e imagine sem limites.</p>
+      <a href="images.html" data-i18n="ctaBtn">Criar minha primeira imagem</a>
+    </div>
   </main>
 
   <footer>
@@ -159,8 +229,8 @@
 
 <script>
 const I18N = {
-pt: {navTools:'Ferramentas',navAbout:'Sobre',navPlans:'Planos',heroTitle:'Imagine sem limites.',heroSub:'Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.',heroBtn:'Explorar a LUMORA',cardImages:'Transforme suas ideias em imagens incríveis com inteligência artificial.',openImages:'Criar imagens →',cardVideo:'Dê vida às suas ideias com vídeos criativos e cinematográficos.',cardStudio:'Um espaço para organizar e desenvolver suas criações.',cardAssistant:'Uma assistente inteligente para ajudar a desenvolver suas ideias.',openChat:'Conversar →',footer:'LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.',footerPlans:'Ver planos'},
-en: {navTools:'Tools',navAbout:'About',navPlans:'Plans',heroTitle:'Imagine without limits.',heroSub:'Turn your ideas into images, videos and extraordinary content with the power of artificial intelligence.',heroBtn:'Explore LUMORA',cardImages:'Turn your ideas into amazing images with artificial intelligence.',openImages:'Create images →',cardVideo:'Bring your ideas to life with creative, cinematic videos.',cardStudio:'A space to organize and develop your creations.',cardAssistant:'A smart assistant to help you develop your ideas.',openChat:'Chat →',footer:'LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.',footerPlans:'See plans'}
+pt: {navTools:'Ferramentas',navAbout:'Sobre',navPlans:'Planos',heroTitle:'Imagine sem limites.',heroSub:'Transforme suas ideias em imagens, vídeos e conteúdos extraordinários com o poder da inteligência artificial.',heroBtn:'Explorar a LUMORA',cardImages:'Transforme suas ideias em imagens incríveis com inteligência artificial.',openImages:'Criar imagens →',cardVideo:'Dê vida às suas ideias com vídeos criativos e cinematográficos.',cardStudio:'Um espaço para organizar e desenvolver suas criações.',cardAssistant:'Uma assistente inteligente para ajudar a desenvolver suas ideias.',openChat:'Conversar →',footer:'LUMORA AI © 2026 | IMAGINE. CRIE. EVOLUA.',footerPlans:'Ver planos',cardVideo2:'Crie vídeos animados a partir das suas ideias, direto no navegador.',openVideo:'Criar vídeo →',cardStudio2:'Edite imagens, adicione textos e filtros e baixe suas criações.',openStudio:'Abrir estúdio →',howTitle:'Como funciona',howSub:'Em três passos você já está criando, sem baixar nada e sem criar conta.',step1t:'Escreva sua ideia',step1p:'Descreva o que você quer em português ou em inglês.',step2t:'Escolha a ferramenta',step2p:'Imagens, chat, vídeo ou estúdio, tudo no mesmo lugar.',step3t:'Baixe e use',step3p:'Baixe sua criação e use onde quiser, nas suas redes e projetos.',exTitle:'Feito com a Lumora',exSub:'Alguns exemplos do que você pode criar com uma frase.',ex1:'Castelo mágico no céu',ex2:'Cidade futurista à noite',ex3:'Robô cuidando do jardim',faqTitle:'Perguntas frequentes',faq1q:'Preciso criar uma conta?',faq1a:'Não. A Lumora funciona sem login e sem baixar nada.',faq2q:'É grátis mesmo?',faq2a:'Sim, o plano grátis deixa você criar imagens, conversar com a assistente e usar o estúdio. O plano pago, com mais criações e sem espera, chega em breve.',faq3q:'Posso usar em português e inglês?',faq3a:'Sim, o site inteiro tem o botão PT | EN no topo de cada página.',ctaTitle:'Pronta para criar?',ctaSub:'Comece agora, grátis, e imagine sem limites.',ctaBtn:'Criar minha primeira imagem'},
+en: {navTools:'Tools',navAbout:'About',navPlans:'Plans',heroTitle:'Imagine without limits.',heroSub:'Turn your ideas into images, videos and extraordinary content with the power of artificial intelligence.',heroBtn:'Explore LUMORA',cardImages:'Turn your ideas into amazing images with artificial intelligence.',openImages:'Create images →',cardVideo:'Bring your ideas to life with creative, cinematic videos.',cardStudio:'A space to organize and develop your creations.',cardAssistant:'A smart assistant to help you develop your ideas.',openChat:'Chat →',footer:'LUMORA AI © 2026 | IMAGINE. CREATE. EVOLVE.',footerPlans:'See plans',cardVideo2:'Create animated videos from your ideas, right in your browser.',openVideo:'Create video →',cardStudio2:'Edit images, add text and filters, and download your creations.',openStudio:'Open studio →',howTitle:'How it works',howSub:'In three steps you are already creating, with nothing to download and no account needed.',step1t:'Write your idea',step1p:'Describe what you want in Portuguese or English.',step2t:'Choose the tool',step2p:'Images, chat, video or studio, all in one place.',step3t:'Download and use',step3p:'Download your creation and use it anywhere, on your social media and projects.',exTitle:'Made with Lumora',exSub:'Some examples of what you can create with one sentence.',ex1:'Magical castle in the sky',ex2:'Futuristic city at night',ex3:'Robot tending the garden',faqTitle:'Frequently asked questions',faq1q:'Do I need to create an account?',faq1a:'No. Lumora works with no login and nothing to download.',faq2q:'Is it really free?',faq2a:'Yes, the free plan lets you create images, chat with the assistant and use the studio. The paid plan, with more creations and no waiting, is coming soon.',faq3q:'Can I use it in Portuguese and English?',faq3a:'Yes, the whole site has a PT | EN button at the top of each page.',ctaTitle:'Ready to create?',ctaSub:'Start now, free, and imagine without limits.',ctaBtn:'Create my first image'}
 };
 function setLang(l){const d=I18N[l];document.documentElement.lang=l==='pt'?'pt-BR':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});document.getElementById('langPt').classList.toggle('active',l==='pt');document.getElementById('langEn').classList.toggle('active',l==='en');}
 </script>
