@@ -156,6 +156,13 @@
         background:rgba(255,255,255,.05);color:var(--muted);border-color:rgba(255,255,255,.07);cursor:default;
       }
       .btn small{font-weight:500;opacity:.85}
+      .price.paid-price strong{font-size:38px;letter-spacing:-.02em}
+      .paid-msg{
+        margin:14px 0 0;padding:12px 14px;border-radius:12px;
+        background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.30);
+        color:#ece9ff;font-size:14px;line-height:1.55;text-align:center;
+      }
+      .paid-msg[hidden]{display:none}
 
       .note{
         margin:22px auto 0;max-width:680px;text-align:center;color:var(--muted-2);font-size:14px;line-height:1.6;padding:0 8px;
@@ -253,14 +260,14 @@
 
         <!-- Pago / Paid -->
         <article class="card featured">
-          <span class="badge badge-paid" data-i18n="paidBadge">Em breve</span>
+          <span class="badge badge-paid" data-i18n="paidBadge">Recomendado</span>
           <div class="plan-name" data-i18n="paidName">Pago</div>
           <p class="desc" data-i18n="paidDesc">Para quem cria todo dia e quer mais, sem espera e com qualidade maior.</p>
 
-          <div class="price">
-            <strong data-i18n="paidPrice">Em breve</strong>
+          <div class="price paid-price">
+            <strong data-i18n="paidPrice">R$ 29,90/mês</strong>
           </div>
-          <p class="price-note" data-i18n="paidNote">Preço será anunciado no lançamento.</p>
+          <p class="price-note" data-i18n="paidNote">Pagamento por Pix em breve.</p>
 
           <div class="divider"></div>
 
@@ -287,11 +294,12 @@
             </li>
           </ul>
 
-          <button class="btn btn-disabled" type="button" disabled aria-disabled="true" data-i18n="paidBtn">Em breve</button>
+          <button class="btn btn-primary" type="button" id="subscribeBtn" aria-controls="paidMsg" aria-expanded="false" data-i18n="paidBtn">Assinar</button>
+          <p class="paid-msg" id="paidMsg" role="status" aria-live="polite" hidden data-i18n="paidMsg">Assinatura em breve — o pagamento será por Pix.</p>
         </article>
       </section>
 
-      <p class="note" data-i18n-html="note">O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
+      <p class="note" data-i18n-html="note">O plano <strong>Pago</strong> custa <strong>R$ 29,90/mês</strong> e a assinatura por Pix chega em breve. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>.</p>
 
       <footer>Lumora AI © 2026 &nbsp;|&nbsp; Imagine. Create. Evolve.</footer>
     </main>
@@ -323,18 +331,19 @@
           freeF4: "Com limite de uso — uma geração por vez",
           freeF5: "Mais devagar, com uma pausa entre as gerações",
           freeBtn: "Começar grátis",
-          paidBadge: "Em breve",
+          paidBadge: "Recomendado",
           paidName: "Pago",
           paidDesc: "Para quem cria todo dia e quer mais, sem espera e com qualidade maior.",
-          paidPrice: "Em breve",
-          paidNote: "Preço será anunciado no lançamento.",
+          paidPrice: "R$ 29,90/mês",
+          paidNote: "Pagamento por Pix em breve.",
           paidF1: "Tudo do plano Grátis",
           paidF2: "Muito mais gerações de chat e imagens",
           paidF3: "Mais rápido, sem espera",
           paidF4: "Imagens em qualidade maior",
           paidF5: "Geração de vídeo",
-          paidBtn: "Em breve",
-          note: "O plano <strong>Pago</strong> ainda está em preparação. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>."
+          paidBtn: "Assinar",
+          paidMsg: "Assinatura em breve — o pagamento será por Pix.",
+          note: "O plano <strong>Pago</strong> custa <strong>R$ 29,90/mês</strong> e a assinatura por Pix chega em breve. Por enquanto, você já pode usar tudo que está liberado no plano <strong>Grátis</strong>."
         },
         en: {
           title: "Plans — Lumora AI",
@@ -361,22 +370,25 @@
           freeF4: "With a usage limit — one generation at a time",
           freeF5: "Slower, with a pause between generations",
           freeBtn: "Start for free",
-          paidBadge: "Coming soon",
+          paidBadge: "Recommended",
           paidName: "Paid",
           paidDesc: "For people who create every day and want more, with no waiting and higher quality.",
-          paidPrice: "Coming soon",
-          paidNote: "Price will be announced at launch.",
+          paidPrice: "R$ 29,90/month",
+          paidNote: "Payment by Pix coming soon.",
           paidF1: "Everything in the Free plan",
           paidF2: "Many more chat and image generations",
           paidF3: "Faster, with no waiting",
           paidF4: "Higher-quality images",
           paidF5: "Video generation",
-          paidBtn: "Coming soon",
-          note: "The <strong>Paid</strong> plan is still in preparation. For now, you can already use everything available in the <strong>Free</strong> plan."
+          paidBtn: "Subscribe",
+          paidMsg: "Subscription coming soon — payment will be by Pix.",
+          note: "The <strong>Paid</strong> plan costs <strong>R$ 29,90/month</strong> and subscription by Pix is coming soon. For now, you can already use everything available in the <strong>Free</strong> plan."
         }
       };
 
+      var currentLang = "pt";
       function setLang(lang) {
+        currentLang = lang;
         var dict = translations[lang] || translations.pt;
         document.documentElement.lang = dict.htmlLang;
         document.title = dict.title;
@@ -409,6 +421,17 @@
       for (var n = 0; n < langBtns.length; n++) {
         langBtns[n].addEventListener("click", function () {
           setLang(this.getAttribute("data-lang-btn"));
+        });
+      }
+
+      var subscribeBtn = document.getElementById("subscribeBtn");
+      var paidMsg = document.getElementById("paidMsg");
+      if (subscribeBtn && paidMsg) {
+        subscribeBtn.addEventListener("click", function () {
+          var dict = translations[currentLang] || translations.pt;
+          if (dict.paidMsg != null) paidMsg.textContent = dict.paidMsg;
+          paidMsg.hidden = false;
+          subscribeBtn.setAttribute("aria-expanded", "true");
         });
       }
 

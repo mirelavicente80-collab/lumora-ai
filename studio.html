@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Lumora Creative Studio — Editor de imagens grátis</title>
+    <meta name="description" content="Envie uma foto ou gere uma imagem com IA, adicione texto, filtros e moldura, e baixe em PNG. Grátis, sem cadastro." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #05050f;
+        --bg-soft: #0a0a22;
+        --panel: #0e1030;
+        --panel-2: #12143a;
+        --line: rgba(150, 140, 255, 0.16);
+        --line-strong: rgba(150, 140, 255, 0.32);
+        --text: #eef0ff;
+        --muted: #a6a9cf;
+        --muted-2: #7d81ab;
+        --violet: #7c5cff;
+        --violet-soft: #b79cff;
+        --blue: #4f9dff;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+        --err: #fb7185;
+        --grad: linear-gradient(92deg, #c4b0ff 0%, #7c5cff 48%, #4f9dff 100%);
+        --radius: 18px;
+        --bottom-padding: 0px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(124, 92, 255, 0.20), transparent 60%),
+          radial-gradient(700px 420px at -10% 240px, rgba(79, 157, 255, 0.10), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3, .wordmark { font-family: "Sora", "Manrope", sans-serif; }
+      a { color: var(--violet-soft); }
+      button { font-family: inherit; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(5, 5, 15, 0.78);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+      .wordmark {
+        font-weight: 800; letter-spacing: 0.34em; font-size: 17px; color: var(--text);
+        text-decoration: none; padding: 10px 0; white-space: nowrap;
+      }
+      .wordmark span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .header-right { display: flex; align-items: center; gap: 12px; }
+      .lang-switch {
+        display: inline-flex; align-items: center; gap: 2px;
+        border: 1px solid var(--line-strong); background: #0a0b26;
+        border-radius: 999px; padding: 3px;
+      }
+      .lang-switch button {
+        border: none; background: transparent; color: var(--muted);
+        font-weight: 700; font-size: 13px; letter-spacing: 0.05em;
+        padding: 6px 13px; min-height: 32px; border-radius: 999px;
+      }
+      .lang-switch button:hover { color: var(--text); }
+      .lang-switch button[aria-pressed="true"] {
+        background: var(--grad); color: #fff;
+        box-shadow: 0 4px 14px rgba(124, 92, 255, 0.35);
+      }
+      .lang-switch .sep { color: var(--muted-2); font-size: 12px; user-select: none; }
+      .back-link {
+        color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14.5px;
+        padding: 10px 12px; min-height: 40px; display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid var(--line-strong); border-radius: 10px;
+      }
+      .back-link:hover { color: var(--text); background: rgba(124, 92, 255, 0.12); }
+      @media (max-width: 480px) { .wordmark { letter-spacing: 0.22em; font-size: 15px; } .lang-switch button { padding: 6px 10px; } .back-link .back-txt { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 46px 0 4px; text-align: center; }
+      .hero .over { letter-spacing: 0.32em; font-size: 11.5px; font-weight: 700; color: var(--violet-soft); margin: 0 0 14px; }
+      .hero h1 { font-size: clamp(34px, 6.4vw, 56px); line-height: 1.08; margin: 0 0 14px; font-weight: 800; }
+      .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero p.lead { color: var(--muted); font-size: clamp(15.5px, 2.4vw, 18px); max-width: 640px; margin: 0 auto; }
+
+      /* ---------- studio layout ---------- */
+      .studio {
+        margin-top: 30px;
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(18px, 3.4vw, 30px);
+        display: grid; grid-template-columns: 400px 1fr; gap: 28px;
+      }
+      @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+
+      .step-title {
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 15px;
+        margin: 26px 0 12px; display: flex; align-items: center; gap: 10px;
+      }
+      .step-title:first-child { margin-top: 0; }
+      .step-num {
+        width: 24px; height: 24px; border-radius: 50%; flex: none;
+        background: var(--grad); color: #fff; font-size: 13px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .field-label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 8px; }
+      .field-label .hint { color: var(--muted-2); font-weight: 500; font-size: 12.5px; }
+
+      /* source tabs */
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tab {
+        border: 1px solid var(--line-strong); background: #0a0b26; color: var(--muted);
+        border-radius: 14px; padding: 12px 10px; min-height: 48px;
+        font-size: 14.5px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .tab:hover { color: var(--text); border-color: var(--violet); }
+      .tab[aria-selected="true"] {
+        background: var(--grad); color: #fff; border-color: transparent;
+        box-shadow: 0 4px 18px rgba(124, 92, 255, 0.35);
+      }
+      .tab svg { width: 18px; height: 18px; flex: none; }
+
+      .dropzone {
+        margin-top: 14px;
+        border: 1.5px dashed var(--line-strong); border-radius: 16px;
+        padding: 26px 16px; text-align: center; cursor: pointer;
+        background: rgba(124, 92, 255, 0.05);
+        transition: border-color .15s, background .15s;
+      }
+      .dropzone:hover, .dropzone.drag { border-color: var(--violet); background: rgba(124, 92, 255, 0.12); }
+      .dropzone svg { width: 34px; height: 34px; color: var(--violet-soft); margin-bottom: 8px; }
+      .dropzone p { margin: 0; font-weight: 700; font-size: 15px; }
+      .dropzone small { color: var(--muted-2); font-size: 12.5px; }
+      input[type="file"] { display: none; }
+
+      textarea#prompt, input[type="text"].txt {
+        width: 100%;
+        background: #08081d; color: var(--text);
+        border: 1px solid var(--line-strong); border-radius: 14px;
+        padding: 12px 14px; font: inherit; font-size: 15.5px; line-height: 1.5;
+      }
+      textarea#prompt { min-height: 88px; resize: vertical; margin-top: 14px; }
+      textarea#prompt::placeholder, input[type="text"].txt::placeholder { color: var(--muted-2); }
+      textarea#prompt:focus, input[type="text"].txt:focus { border-color: var(--violet); outline: none; box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25); }
+      .txt { margin-bottom: 10px; }
+
+      .btn-generate {
+        margin-top: 14px; width: 100%;
+        background: var(--grad); color: #fff; border: none; border-radius: 14px;
+        min-height: 50px; font-size: 15.5px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+      }
+      .btn-generate:hover { filter: brightness(1.08); }
+      .btn-generate:disabled { opacity: 0.55; cursor: wait; box-shadow: none; }
+      .free-note { margin: 10px 0 0; text-align: center; color: var(--muted-2); font-size: 12.5px; }
+
+      .group { margin-top: 16px; }
+      .group:first-of-type { margin-top: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1px solid var(--line-strong); background: #0a0b26; color: var(--muted);
+        border-radius: 999px; padding: 9px 15px; min-height: 40px;
+        font-size: 14px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .chip:hover { color: var(--text); border-color: var(--violet); }
+      .chip[aria-pressed="true"] {
+        background: var(--grad); color: #fff; border-color: transparent;
+        box-shadow: 0 4px 18px rgba(124, 92, 255, 0.35);
+      }
+      .chip .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); flex: none; }
+
+      input[type="range"] { width: 100%; accent-color: var(--violet); min-height: 36px; }
+      .range-row { display: flex; align-items: center; gap: 12px; }
+      .range-row output { color: var(--muted); font-size: 13px; font-weight: 700; min-width: 42px; text-align: right; }
+
+      .color-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .swatch {
+        width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent;
+        padding: 0; flex: none;
+      }
+      .swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.55); }
+      input[type="color"] {
+        width: 48px; height: 40px; border: 1px solid var(--line-strong); border-radius: 10px;
+        background: #0a0b26; padding: 4px; cursor: pointer;
+      }
+      .color-hint { color: var(--muted-2); font-size: 12.5px; }
+
+      /* actions */
+      .actions { margin-top: 28px; display: grid; gap: 10px; }
+      .btn-primary {
+        background: var(--grad); color: #fff; border: none; border-radius: 14px;
+        min-height: 52px; font-size: 16px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35); width: 100%;
+      }
+      .btn-primary:hover { filter: brightness(1.08); }
+      .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+      .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .btn-ghost {
+        background: transparent; border: 1px solid var(--line-strong); color: var(--text);
+        border-radius: 14px; padding: 10px 14px; min-height: 48px; font-weight: 700; font-size: 14.5px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-ghost:hover { border-color: var(--violet); background: rgba(124, 92, 255, 0.10); }
+      .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+      .status { min-height: 22px; margin: 12px 0 0; font-size: 14px; font-weight: 600; text-align: center; }
+      .status.ok { color: var(--ok); }
+      .status.err { color: var(--err); }
+      .status.busy { color: var(--violet-soft); }
+
+      /* stage */
+      .stage-col { display: flex; flex-direction: column; min-width: 0; }
+      .stage {
+        position: relative; flex: 1;
+        background:
+          repeating-conic-gradient(rgba(150,140,255,0.05) 0% 25%, transparent 0% 50%) 0 0 / 26px 26px,
+          #07071a;
+        border: 1px solid var(--line); border-radius: 20px;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 420px; padding: 18px; overflow: hidden;
+      }
+      @media (max-width: 600px) { .stage { min-height: 300px; } }
+      canvas#editor {
+        max-width: 100%; max-height: 72vh; width: auto; height: auto;
+        border-radius: 8px; box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+        display: none;
+      }
+      .stage-empty { text-align: center; color: var(--muted); max-width: 320px; padding: 20px; }
+      .stage-empty svg { width: 52px; height: 52px; color: var(--violet-soft); margin-bottom: 12px; }
+      .stage-empty p { margin: 0; font-weight: 600; font-size: 15.5px; }
+      .stage-empty small { color: var(--muted-2); }
+      .stage-loading {
+        position: absolute; inset: 0; display: none;
+        align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+        background: rgba(7, 7, 26, 0.82); text-align: center; padding: 20px; z-index: 3;
+      }
+      .stage-loading.on { display: flex; }
+      .spinner {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 4px solid rgba(124, 92, 255, 0.25); border-top-color: var(--violet);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } html { scroll-behavior: auto; } }
+      .stage-loading p { margin: 0; font-weight: 700; }
+      .stage-loading small { color: var(--muted); }
+
+      /* ---------- gallery ---------- */
+      section.block { margin-top: 56px; }
+      section.block h2 { font-size: clamp(24px, 4vw, 32px); margin: 0 0 8px; font-weight: 800; }
+      section.block .sub { color: var(--muted); margin: 0 0 22px; max-width: 640px; }
+      .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+      .g-item {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .g-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #07071a; }
+      .g-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }
+      .g-actions .btn-ghost { min-height: 42px; border-radius: 10px; font-size: 13.5px; padding: 8px 10px; }
+      .btn-danger:hover { border-color: var(--err); color: var(--err); background: rgba(251, 113, 133, 0.08); }
+      .gallery-empty {
+        border: 1.5px dashed var(--line-strong); border-radius: 16px;
+        padding: 30px 18px; text-align: center; color: var(--muted-2); font-weight: 600;
+      }
+
+      /* ---------- how it works ---------- */
+      .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; } }
+      .how-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+      .how-card .n {
+        width: 34px; height: 34px; border-radius: 12px; background: rgba(124, 92, 255, 0.16);
+        color: var(--violet-soft); font-family: "Sora", sans-serif; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      }
+      .how-card h3 { margin: 0 0 6px; font-size: 17px; }
+      .how-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+      footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 34px; }
+      footer.site .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--muted-2); font-size: 13.5px; }
+      footer.site a { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <a class="wordmark" href="index.html">LUMORA<span>.</span></a>
+        <div class="header-right">
+          <a class="back-link" href="index.html" data-i18n="backFull">← <span class="back-txt">Voltar ao início</span></a>
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" id="langPt" aria-pressed="true">PT</button>
+            <span class="sep">|</span>
+            <button type="button" id="langEn" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="over" data-i18n="over">CREATIVE STUDIO</p>
+        <h1 data-i18n="h1">Edite, escreva por cima<br />e <span class="grad">crie sua arte</span></h1>
+        <p class="lead" data-i18n="lead">Envie uma foto do seu aparelho ou gere uma imagem com IA, adicione título, filtro e moldura — e baixe o resultado em PNG. Grátis, sem cadastro, tudo no seu navegador.</p>
+      </section>
+
+      <section class="studio" aria-label="Studio">
+        <!-- ===== controls ===== -->
+        <div class="controls">
+          <h2 class="step-title"><span class="step-num">1</span><span data-i18n="step1">Escolha a imagem</span></h2>
+          <div class="tabs" role="tablist" aria-label="Fonte da imagem">
+            <button type="button" class="tab" id="tabUpload" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-i18n="tabUpload">Enviar imagem</span>
+            </button>
+            <button type="button" class="tab" id="tabAi" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+              <span data-i18n="tabAi">Gerar com IA</span>
+            </button>
+          </div>
+
+          <div id="panelUpload">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Enviar imagem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <p data-i18n="dzTitle">Toque para escolher uma imagem</p>
+              <small data-i18n="dzHint">ou arraste o arquivo pra cá · JPG, PNG ou WebP</small>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" />
+          </div>
+
+          <div id="panelAi" hidden>
+            <textarea id="prompt" maxlength="400" data-i18n-ph="promptPh" placeholder="Descreva a imagem… ex.: uma cidade flutuante ao pôr do sol, estilo ilustração detalhada"></textarea>
+            <button type="button" class="btn-generate" id="btnGenerate">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span data-i18n="generate">Gerar imagem</span>
+            </button>
+            <p class="free-note" data-i18n="freeNote">Grátis via Pollinations (Flux) · pode levar alguns segundos</p>
+          </div>
+
+          <h2 class="step-title"><span class="step-num">2</span><span data-i18n="step2">Texto sobre a imagem</span></h2>
+          <input type="text" class="txt" id="titleInput" maxlength="60" data-i18n-ph="titlePh" placeholder="Título (opcional)" />
+          <input type="text" class="txt" id="subtitleInput" maxlength="80" data-i18n-ph="subtitlePh" placeholder="Subtítulo (opcional)" />
+          <div class="group">
+            <span class="field-label" data-i18n="posLabel">Posição do texto</span>
+            <div class="chips" id="posChips">
+              <button type="button" class="chip" data-pos="top" aria-pressed="false" data-i18n="posTop">Topo</button>
+              <button type="button" class="chip" data-pos="center" aria-pressed="false" data-i18n="posCenter">Centro</button>
+              <button type="button" class="chip" data-pos="bottom" aria-pressed="true" data-i18n="posBottom">Embaixo</button>
+            </div>
+          </div>
+          <div class="group">
+            <span class="field-label" id="sizeLabel" data-i18n="sizeLabel">Tamanho do texto</span>
+            <div class="range-row">
+              <input type="range" id="sizeRange" min="60" max="170" value="100" aria-labelledby="sizeLabel" />
+              <output id="sizeOut" for="sizeRange">100%</output>
+            </div>
+          </div>
+          <div class="group">
+            <span class="field-label" data-i18n="colorLabel">Cor do texto</span>
+            <div class="color-row" id="colorRow">
+              <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" aria-pressed="true" aria-label="Branco / White"></button>
+              <button type="button" class="swatch" data-color="#ffe066" style="background:#ffe066" aria-pressed="false" aria-label="Amarelo / Yellow"></button>
+              <button type="button" class="swatch" data-color="#b79cff" style="background:#b79cff" aria-pressed="false" aria-label="Lilás / Lilac"></button>
+              <button type="button" class="swatch" data-color="#4f9dff" style="background:#4f9dff" aria-pressed="false" aria-label="Azul / Blue"></button>
+              <button type="button" class="swatch" data-color="#4ade80" style="background:#4ade80" aria-pressed="false" aria-label="Verde / Green"></button>
+              <button type="button" class="swatch" data-color="#111111" style="background:#111111" aria-pressed="false" aria-label="Preto / Black"></button>
+              <input type="color" id="colorInput" value="#ffffff" aria-label="Cor personalizada / Custom color" />
+              <span class="color-hint" data-i18n="colorHint">ou escolha uma cor</span>
+            </div>
+          </div>
+
+          <h2 class="step-title"><span class="step-num">3</span><span data-i18n="step3">Filtro e moldura</span></h2>
+          <div class="group">
+            <span class="field-label" data-i18n="filterLabel">Filtro</span>
+            <div class="chips" id="filterChips">
+              <button type="button" class="chip" data-filter="none" aria-pressed="true" data-i18n="fNone">Nenhum</button>
+              <button type="button" class="chip" data-filter="warm" aria-pressed="false" data-i18n="fWarm">Quente</button>
+              <button type="button" class="chip" data-filter="cool" aria-pressed="false" data-i18n="fCool">Frio</button>
+              <button type="button" class="chip" data-filter="bw" aria-pressed="false" data-i18n="fBw">Preto e branco</button>
+              <button type="button" class="chip" data-filter="vivid" aria-pressed="false" data-i18n="fVivid">Vivo</button>
+            </div>
+          </div>
+          <div class="group">
+            <span class="field-label" data-i18n="frameLabel">Moldura</span>
+            <div class="chips" id="frameChips">
+              <button type="button" class="chip" data-frame="none" aria-pressed="true" data-i18n="frNone">Nenhuma</button>
+              <button type="button" class="chip" data-frame="white" aria-pressed="false"><span class="dot" style="background:#ffffff"></span><span data-i18n="frWhite">Branca</span></button>
+              <button type="button" class="chip" data-frame="violet" aria-pressed="false"><span class="dot" style="background:#7c5cff"></span><span data-i18n="frViolet">Roxa Lumora</span></button>
+              <button type="button" class="chip" data-frame="black" aria-pressed="false"><span class="dot" style="background:#000000"></span><span data-i18n="frBlack">Preta</span></button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" id="btnDownload" disabled>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="download">Baixar PNG</span>
+            </button>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" id="btnSave" disabled data-i18n="saveGallery">Salvar na galeria</button>
+              <button type="button" class="btn-ghost" id="btnNew" data-i18n="newCreation">Nova criação</button>
+            </div>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ===== stage ===== -->
+        <div class="stage-col">
+          <div class="stage" id="stage">
+            <div class="stage-empty" id="stageEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <p data-i18n="emptyTitle">Sua criação aparece aqui</p>
+              <small data-i18n="emptyHint">Envie uma imagem ou gere uma com IA pra começar a editar.</small>
+            </div>
+            <canvas id="editor" width="1024" height="1024"></canvas>
+            <div class="stage-loading" id="stageLoading">
+              <div class="spinner" aria-hidden="true"></div>
+              <p data-i18n="loadingTitle">Criando sua imagem…</p>
+              <small data-i18n="loadingHint">A IA gratuita pode levar de 10 a 45 segundos.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== gallery ===== -->
+      <section class="block" aria-labelledby="galleryH">
+        <h2 id="galleryH" data-i18n="galleryH">Galeria da sessão</h2>
+        <p class="sub" data-i18n="gallerySub">Suas criações salvas ficam aqui, só neste navegador, enquanto a página estiver aberta. Baixe as que quiser guardar.</p>
+        <div class="gallery-empty" id="galleryEmpty" data-i18n="galleryEmpty">Nenhuma criação salva ainda. Edite uma imagem e toque em “Salvar na galeria”.</div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- ===== how it works ===== -->
+      <section class="block" aria-labelledby="howH">
+        <h2 id="howH" data-i18n="howH">Como funciona</h2>
+        <p class="sub" data-i18n="howSub">Três passos e sua arte está pronta — sem instalar nada e sem criar conta.</p>
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="n">1</span>
+            <h3 data-i18n="how1T">Escolha ou crie a imagem</h3>
+            <p data-i18n="how1P">Envie uma foto do seu aparelho ou descreva uma ideia e deixe a IA gratuita da Lumora gerar a imagem pra você.</p>
+          </div>
+          <div class="how-card">
+            <span class="n">2</span>
+            <h3 data-i18n="how2T">Edite do seu jeito</h3>
+            <p data-i18n="how2P">Adicione título e subtítulo com a posição, o tamanho e a cor que quiser, aplique um filtro e uma moldura simples.</p>
+          </div>
+          <div class="how-card">
+            <span class="n">3</span>
+            <h3 data-i18n="how3T">Baixe e guarde</h3>
+            <p data-i18n="how3P">Baixe o resultado em PNG com um toque, ou salve na galeria da sessão pra baixar depois.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span data-i18n="footerL">Lumora Creative Studio — crie, edite e baixe, grátis.</span>
+        <a href="index.html" data-i18n="footerBack">← Voltar ao início</a>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+
+      /* ================= i18n ================= */
+      var I18N = {
+        pt: {
+          docTitle: "Lumora Creative Studio — Editor de imagens grátis",
+          backFull: "← Voltar ao início",
+          over: "CREATIVE STUDIO",
+          h1: "Edite, escreva por cima<br />e <span class=\"grad\">crie sua arte</span>",
+          lead: "Envie uma foto do seu aparelho ou gere uma imagem com IA, adicione título, filtro e moldura — e baixe o resultado em PNG. Grátis, sem cadastro, tudo no seu navegador.",
+          step1: "Escolha a imagem",
+          tabUpload: "Enviar imagem",
+          tabAi: "Gerar com IA",
+          dzTitle: "Toque para escolher uma imagem",
+          dzHint: "ou arraste o arquivo pra cá · JPG, PNG ou WebP",
+          promptPh: "Descreva a imagem… ex.: uma cidade flutuante ao pôr do sol, estilo ilustração detalhada",
+          generate: "Gerar imagem",
+          generating: "Gerando…",
+          freeNote: "Grátis via Pollinations (Flux) · pode levar alguns segundos",
+          step2: "Texto sobre a imagem",
+          titlePh: "Título (opcional)",
+          subtitlePh: "Subtítulo (opcional)",
+          posLabel: "Posição do texto",
+          posTop: "Topo",
+          posCenter: "Centro",
+          posBottom: "Embaixo",
+          sizeLabel: "Tamanho do texto",
+          colorLabel: "Cor do texto",
+          colorHint: "ou escolha uma cor",
+          step3: "Filtro e moldura",
+          filterLabel: "Filtro",
+          fNone: "Nenhum",
+          fWarm: "Quente",
+          fCool: "Frio",
+          fBw: "Preto e branco",
+          fVivid: "Vivo",
+          frameLabel: "Moldura",
+          frNone: "Nenhuma",
+          frWhite: "Branca",
+          frViolet: "Roxa Lumora",
+          frBlack: "Preta",
+          download: "Baixar PNG",
+          saveGallery: "Salvar na galeria",
+          newCreation: "Nova criação",
+          emptyTitle: "Sua criação aparece aqui",
+          emptyHint: "Envie uma imagem ou gere uma com IA pra começar a editar.",
+          loadingTitle: "Criando sua imagem…",
+          loadingHint: "A IA gratuita pode levar de 10 a 45 segundos.",
+          galleryH: "Galeria da sessão",
+          gallerySub: "Suas criações salvas ficam aqui, só neste navegador, enquanto a página estiver aberta. Baixe as que quiser guardar.",
+          galleryEmpty: "Nenhuma criação salva ainda. Edite uma imagem e toque em “Salvar na galeria”.",
+          gDownload: "Baixar",
+          gDelete: "Excluir",
+          howH: "Como funciona",
+          howSub: "Três passos e sua arte está pronta — sem instalar nada e sem criar conta.",
+          how1T: "Escolha ou crie a imagem",
+          how1P: "Envie uma foto do seu aparelho ou descreva uma ideia e deixe a IA gratuita da Lumora gerar a imagem pra você.",
+          how2T: "Edite do seu jeito",
+          how2P: "Adicione título e subtítulo com a posição, o tamanho e a cor que quiser, aplique um filtro e uma moldura simples.",
+          how3T: "Baixe e guarde",
+          how3P: "Baixe o resultado em PNG com um toque, ou salve na galeria da sessão pra baixar depois.",
+          footerL: "Lumora Creative Studio — crie, edite e baixe, grátis.",
+          footerBack: "← Voltar ao início",
+          stReady: "Imagem pronta! Agora é só editar e baixar.",
+          stLoaded: "Imagem carregada. Edite do seu jeito!",
+          stSaved: "Salvo na galeria da sessão ✓",
+          stDeleted: "Criação excluída da galeria.",
+          stReset: "Nova criação: escolha uma imagem pra começar.",
+          stNeedPrompt: "Escreva uma descrição pra gerar a imagem.",
+          stGenError: "Não consegui gerar agora. A IA gratuita pode estar ocupada — tente de novo em alguns segundos.",
+          stImgError: "Não consegui abrir essa imagem. Tente outro arquivo.",
+          stDownloaded: "PNG baixado ✓"
+        },
+        en: {
+          docTitle: "Lumora Creative Studio — Free image editor",
+          backFull: "← Back to home",
+          over: "CREATIVE STUDIO",
+          h1: "Edit, add text on top<br />and <span class=\"grad\">create your art</span>",
+          lead: "Upload a photo from your device or generate an image with AI, add a title, a filter and a frame — then download the result as PNG. Free, no sign-up, all in your browser.",
+          step1: "Choose the image",
+          tabUpload: "Upload image",
+          tabAi: "Generate with AI",
+          dzTitle: "Tap to choose an image",
+          dzHint: "or drag the file here · JPG, PNG or WebP",
+          promptPh: "Describe the image… e.g.: a floating city at sunset, detailed illustration style",
+          generate: "Generate image",
+          generating: "Generating…",
+          freeNote: "Free via Pollinations (Flux) · may take a few seconds",
+          step2: "Text over the image",
+          titlePh: "Title (optional)",
+          subtitlePh: "Subtitle (optional)",
+          posLabel: "Text position",
+          posTop: "Top",
+          posCenter: "Center",
+          posBottom: "Bottom",
+          sizeLabel: "Text size",
+          colorLabel: "Text color",
+          colorHint: "or pick a color",
+          step3: "Filter and frame",
+          filterLabel: "Filter",
+          fNone: "None",
+          fWarm: "Warm",
+          fCool: "Cool",
+          fBw: "Black & white",
+          fVivid: "Vivid",
+          frameLabel: "Frame",
+          frNone: "None",
+          frWhite: "White",
+          frViolet: "Lumora purple",
+          frBlack: "Black",
+          download: "Download PNG",
+          saveGallery: "Save to gallery",
+          newCreation: "New creation",
+          emptyTitle: "Your creation shows up here",
+          emptyHint: "Upload an image or generate one with AI to start editing.",
+          loadingTitle: "Creating your image…",
+          loadingHint: "The free AI can take 10 to 45 seconds.",
+          galleryH: "Session gallery",
+          gallerySub: "Your saved creations stay here, only in this browser, while the page is open. Download the ones you want to keep.",
+          galleryEmpty: "No saved creations yet. Edit an image and tap “Save to gallery”.",
+          gDownload: "Download",
+          gDelete: "Delete",
+          howH: "How it works",
+          howSub: "Three steps and your art is ready — nothing to install, no account needed.",
+          how1T: "Pick or create the image",
+          how1P: "Upload a photo from your device or describe an idea and let Lumora's free AI generate the image for you.",
+          how2T: "Edit it your way",
+          how2P: "Add a title and subtitle with the position, size and color you want, apply a filter and a simple frame.",
+          how3T: "Download and keep it",
+          how3P: "Download the result as a PNG with one tap, or save it to the session gallery to download later.",
+          footerL: "Lumora Creative Studio — create, edit and download, for free.",
+          footerBack: "← Back to home",
+          stReady: "Image ready! Now just edit and download.",
+          stLoaded: "Image loaded. Edit it your way!",
+          stSaved: "Saved to the session gallery ✓",
+          stDeleted: "Creation deleted from the gallery.",
+          stReset: "New creation: choose an image to start.",
+          stNeedPrompt: "Write a description to generate the image.",
+          stGenError: "Couldn't generate right now. The free AI may be busy — try again in a few seconds.",
+          stImgError: "Couldn't open that image. Try another file.",
+          stDownloaded: "PNG downloaded ✓"
+        }
+      };
+
+      var lang = "pt";
+      function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.pt[key] || key; }
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        document.title = t("docTitle");
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (I18N[lang][key] != null) el.innerHTML = I18N[lang][key];
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-ph");
+          if (I18N[lang][key] != null) el.setAttribute("placeholder", I18N[lang][key]);
+        });
+        document.getElementById("langPt").setAttribute("aria-pressed", lang === "pt" ? "true" : "false");
+        document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        renderGalleryLabels();
+      }
+      document.getElementById("langPt").addEventListener("click", function () { applyLang("pt"); });
+      document.getElementById("langEn").addEventListener("click", function () { applyLang("en"); });
+
+      /* ================= state ================= */
+      var state = {
+        img: null,            // HTMLImageElement source
+        pos: "bottom",
+        sizePct: 100,
+        color: "#ffffff",
+        filter: "none",
+        frame: "none"
+      };
+      var gallery = [];       // {id, dataUrl} — session only, in memory
+      var gallerySeq = 0;
+
+      var canvas = document.getElementById("editor");
+      var ctx = canvas.getContext("2d");
+      var statusEl = document.getElementById("status");
+      var btnDownload = document.getElementById("btnDownload");
+      var btnSave = document.getElementById("btnSave");
+
+      function setStatus(msg, kind) {
+        statusEl.textContent = msg || "";
+        statusEl.className = "status" + (kind ? " " + kind : "");
+      }
+
+      /* ================= canvas rendering ================= */
+      var FILTERS = {
+        none: "none",
+        warm: "sepia(0.38) saturate(1.3) hue-rotate(-10deg) brightness(1.04) contrast(1.02)",
+        cool: "saturate(1.08) hue-rotate(14deg) brightness(1.03) contrast(1.03)",
+        bw: "grayscale(1) contrast(1.06)",
+        vivid: "saturate(1.65) contrast(1.14) brightness(1.02)"
+      };
+      var FRAMES = { white: "#ffffff", violet: "#7c5cff", black: "#0a0a0a" };
+
+      function wrapText(text, maxWidth, font) {
+        ctx.font = font;
+        var words = text.split(/\s+/).filter(Boolean);
+        var lines = [], line = "";
+        words.forEach(function (w) {
+          var test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+          else line = test;
+        });
+        if (line) lines.push(line);
+        return lines.slice(0, 3);
+      }
+
+      function render() {
+        if (!state.img) return;
+        var img = state.img;
+        var maxSide = 1600;
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var W = Math.round(img.naturalWidth * scale);
+        var H = Math.round(img.naturalHeight * scale);
+        if (canvas.width !== W) canvas.width = W;
+        if (canvas.height !== H) canvas.height = H;
+
+        ctx.save();
+        ctx.filter = FILTERS[state.filter] || "none";
+        ctx.drawImage(img, 0, 0, W, H);
+        ctx.restore();
+        ctx.filter = "none";
+
+        /* frame */
+        if (state.frame !== "none" && FRAMES[state.frame]) {
+          var fw = Math.max(6, Math.round(W * 0.018));
+          ctx.strokeStyle = FRAMES[state.frame];
+          ctx.lineWidth = fw;
+          ctx.strokeRect(fw / 2, fw / 2, W - fw, H - fw);
+          ctx.strokeStyle = "rgba(0,0,0,0.25)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(fw + 1, fw + 1, W - fw * 2 - 2, H - fw * 2 - 2);
+        }
+
+        /* text */
+        var title = document.getElementById("titleInput").value.trim();
+        var subtitle = document.getElementById("subtitleInput").value.trim();
+        if (!title && !subtitle) return;
+
+        var pad = W * 0.06;
+        var maxW = W - pad * 2;
+        var titleSize = Math.round(W * 0.068 * (state.sizePct / 100));
+        var subSize = Math.round(titleSize * 0.52);
+        var titleFont = "800 " + titleSize + "px Sora, Manrope, sans-serif";
+        var subFont = "600 " + subSize + "px Manrope, sans-serif";
+        var titleLines = title ? wrapText(title, maxW, titleFont) : [];
+        var subLines = subtitle ? wrapText(subtitle, maxW, subFont) : [];
+        var gap = titleLines.length && subLines.length ? titleSize * 0.35 : 0;
+        var blockH = titleLines.length * titleSize * 1.18 + gap + subLines.length * subSize * 1.3;
+
+        var y;
+        if (state.pos === "top") y = pad + titleSize * 0.9;
+        else if (state.pos === "center") y = (H - blockH) / 2 + titleSize * 0.9;
+        else y = H - pad - blockH + titleSize * 0.9;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.shadowColor = "rgba(0,0,0,0.55)";
+        ctx.shadowBlur = Math.max(4, titleSize * 0.12);
+        ctx.shadowOffsetY = 2;
+        ctx.fillStyle = state.color;
+
+        ctx.font = titleFont;
+        titleLines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += titleSize * 1.18; });
+        y += gap;
+        ctx.font = subFont;
+        subLines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += subSize * 1.3; });
+        ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      }
+
+      function showCanvas() {
+        document.getElementById("stageEmpty").style.display = "none";
+        canvas.style.display = "block";
+        btnDownload.disabled = false;
+        btnSave.disabled = false;
+      }
+
+      function setSourceImage(img) {
+        state.img = img;
+        showCanvas();
+        render();
+      }
+
+      /* ================= upload ================= */
+      var fileInput = document.getElementById("fileInput");
+      var dropzone = document.getElementById("dropzone");
+
+      function loadFile(file) {
+        if (!file || !/^image\//.test(file.type)) { setStatus(t("stImgError"), "err"); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () { setSourceImage(img); setStatus(t("stLoaded"), "ok"); };
+          img.onerror = function () { setStatus(t("stImgError"), "err"); };
+          img.src = reader.result;
+        };
+        reader.onerror = function () { setStatus(t("stImgError"), "err"); };
+        reader.readAsDataURL(file);
+      }
+      dropzone.addEventListener("click", function () { fileInput.click(); });
+      dropzone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+      fileInput.addEventListener("change", function () { if (fileInput.files[0]) loadFile(fileInput.files[0]); fileInput.value = ""; });
+      ["dragenter", "dragover"].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("drag"); });
+      });
+      ["dragleave", "drop"].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("drag"); });
+      });
+      dropzone.addEventListener("drop", function (e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) loadFile(f);
+      });
+
+      /* ================= tabs ================= */
+      var tabUpload = document.getElementById("tabUpload");
+      var tabAi = document.getElementById("tabAi");
+      var panelUpload = document.getElementById("panelUpload");
+      var panelAi = document.getElementById("panelAi");
+      function selectTab(ai) {
+        tabUpload.setAttribute("aria-selected", ai ? "false" : "true");
+        tabAi.setAttribute("aria-selected", ai ? "true" : "false");
+        panelUpload.hidden = ai;
+        panelAi.hidden = !ai;
+      }
+      tabUpload.addEventListener("click", function () { selectTab(false); });
+      tabAi.addEventListener("click", function () { selectTab(true); });
+
+      /* ================= AI generation (Pollinations / Flux) ================= */
+      var btnGenerate = document.getElementById("btnGenerate");
+      var stageLoading = document.getElementById("stageLoading");
+
+      btnGenerate.addEventListener("click", function () {
+        var prompt = document.getElementById("prompt").value.trim();
+        if (!prompt) { setStatus(t("stNeedPrompt"), "err"); document.getElementById("prompt").focus(); return; }
+        var full = prompt + ", highly detailed digital illustration, rich colors, clean composition";
+        var seed = Math.floor(Math.random() * 999999);
+        var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
+          "?width=1024&height=1024&model=flux&nologo=true&seed=" + seed;
+
+        btnGenerate.disabled = true;
+        btnGenerate.querySelector("span").textContent = t("generating");
+        stageLoading.classList.add("on");
+        setStatus("", "");
+
+        fetch(url)
+          .then(function (res) { if (!res.ok) throw new Error("http " + res.status); return res.blob(); })
+          .then(function (blob) {
+            var objUrl = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function () {
+              setSourceImage(img);
+              stageLoading.classList.remove("on");
+              btnGenerate.disabled = false;
+              btnGenerate.querySelector("span").textContent = t("generate");
+              setStatus(t("stReady"), "ok");
+            };
+            img.onerror = function () { throw new Error("img"); };
+            img.src = objUrl;
+          })
+          .catch(function () {
+            stageLoading.classList.remove("on");
+            btnGenerate.disabled = false;
+            btnGenerate.querySelector("span").textContent = t("generate");
+            setStatus(t("stGenError"), "err");
+          });
+      });
+
+      /* ================= editing controls ================= */
+      function chipGroup(id, attr, apply) {
+        var group = document.getElementById(id);
+        group.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip");
+          if (!btn) return;
+          group.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          apply(btn.getAttribute(attr));
+          render();
+        });
+      }
+      chipGroup("posChips", "data-pos", function (v) { state.pos = v; });
+      chipGroup("filterChips", "data-filter", function (v) { state.filter = v; });
+      chipGroup("frameChips", "data-frame", function (v) { state.frame = v; });
+
+      var sizeRange = document.getElementById("sizeRange");
+      var sizeOut = document.getElementById("sizeOut");
+      sizeRange.addEventListener("input", function () {
+        state.sizePct = parseInt(sizeRange.value, 10);
+        sizeOut.textContent = state.sizePct + "%";
+        render();
+      });
+
+      var colorInput = document.getElementById("colorInput");
+      var swatches = document.querySelectorAll("#colorRow .swatch");
+      function setColor(c, fromSwatch) {
+        state.color = c;
+        colorInput.value = c;
+        swatches.forEach(function (s) {
+          s.setAttribute("aria-pressed", s.getAttribute("data-color").toLowerCase() === c.toLowerCase() ? "true" : "false");
+        });
+        render();
+      }
+      swatches.forEach(function (s) {
+        s.addEventListener("click", function () { setColor(s.getAttribute("data-color"), true); });
+      });
+      colorInput.addEventListener("input", function () { setColor(colorInput.value, false); });
+
+      document.getElementById("titleInput").addEventListener("input", render);
+      document.getElementById("subtitleInput").addEventListener("input", render);
+
+      /* ================= download / gallery / new ================= */
+      function downloadDataUrl(dataUrl, name) {
+        var a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      function fileName() { return "lumora-studio-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".png"; }
+
+      btnDownload.addEventListener("click", function () {
+        if (!state.img) return;
+        render();
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+          var url = URL.createObjectURL(blob);
+          downloadDataUrl(url, fileName());
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          setStatus(t("stDownloaded"), "ok");
+        }, "image/png");
+      });
+
+      var galleryGrid = document.getElementById("galleryGrid");
+      var galleryEmpty = document.getElementById("galleryEmpty");
+
+      function renderGalleryLabels() {
+        galleryGrid.querySelectorAll("[data-gdl]").forEach(function (b) { b.textContent = t("gDownload"); });
+        galleryGrid.querySelectorAll("[data-gdel]").forEach(function (b) { b.textContent = t("gDelete"); });
+      }
+      function refreshGallery() {
+        galleryEmpty.style.display = gallery.length ? "none" : "block";
+        galleryGrid.innerHTML = "";
+        gallery.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "g-item";
+          var img = document.createElement("img");
+          img.src = item.dataUrl;
+          img.alt = "";
+          var actions = document.createElement("div");
+          actions.className = "g-actions";
+          var dl = document.createElement("button");
+          dl.type = "button"; dl.className = "btn-ghost"; dl.setAttribute("data-gdl", ""); dl.textContent = t("gDownload");
+          dl.addEventListener("click", function () { downloadDataUrl(item.dataUrl, fileName()); });
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "btn-ghost btn-danger"; del.setAttribute("data-gdel", ""); del.textContent = t("gDelete");
+          del.setAttribute("aria-label", t("gDelete"));
+          del.addEventListener("click", function () {
+            gallery = gallery.filter(function (g) { return g.id !== item.id; });
+            refreshGallery();
+            setStatus(t("stDeleted"), "ok");
+          });
+          actions.appendChild(dl);
+          actions.appendChild(del);
+          card.appendChild(img);
+          card.appendChild(actions);
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      btnSave.addEventListener("click", function () {
+        if (!state.img) return;
+        render();
+        var dataUrl = canvas.toDataURL("image/png");
+        gallery.unshift({ id: ++gallerySeq, dataUrl: dataUrl });
+        refreshGallery();
+        setStatus(t("stSaved"), "ok");
+        document.getElementById("galleryH").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("btnNew").addEventListener("click", function () {
+        state.img = null;
+        state.filter = "none"; state.frame = "none"; state.pos = "bottom";
+        state.sizePct = 100; state.color = "#ffffff";
+        document.getElementById("titleInput").value = "";
+        document.getElementById("subtitleInput").value = "";
+        document.getElementById("prompt").value = "";
+        sizeRange.value = 100; sizeOut.textContent = "100%";
+        colorInput.value = "#ffffff";
+        [["filterChips", "none"], ["frameChips", "none"], ["posChips", "bottom"]].forEach(function (pair) {
+          document.querySelectorAll("#" + pair[0] + " .chip").forEach(function (c) {
+            var v = c.getAttribute("data-filter") || c.getAttribute("data-frame") || c.getAttribute("data-pos");
+            c.setAttribute("aria-pressed", v === pair[1] ? "true" : "false");
+          });
+        });
+        swatches.forEach(function (s) { s.setAttribute("aria-pressed", s.getAttribute("data-color") === "#ffffff" ? "true" : "false"); });
+        canvas.style.display = "none";
+        document.getElementById("stageEmpty").style.display = "block";
+        btnDownload.disabled = true;
+        btnSave.disabled = true;
+        setStatus(t("stReset"), "ok");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* redraw once webfonts arrive so canvas text uses Sora */
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { render(); });
+      }
+
+      applyLang("pt");
+      refreshGallery();
+    </script>
+  </body>
+</html>
